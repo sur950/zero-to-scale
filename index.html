@@ -254,10 +254,577 @@
     </div>
 
     <!-- Slide 12: DevOps -->
-    <div class="slide" id="devops">
-      <h2>DevOps</h2>
-      <div class="content" style="text-align:center"><p>Coming Soon: Pipelines, dashboards, infra diagrams</p></div>
+    <!-- Slide: CoE DevOps Overall Tasks -->
+    <div class="slide" id="coe-devops-tasks">
+      <h2>CoE DevOps – Overall Tasks</h2>
+    
+      <div class="content" style="display: flex; flex-direction: column; gap: 1.8rem; max-width: 800px; font-size: 1.15rem;">
+        <ul style="line-height: 1.9; list-style: none; padding: 0;">
+          <li>
+            🚀 <strong>Infra Bootup</strong> – Provision base infrastructure across cloud/on-prem with standardized practices.
+          </li>
+          <li>
+            ⚙️ <strong>Infra Config</strong> – Apply configuration management, networking, and security hardening.
+          </li>
+          <li>
+            📦 <strong>Initial App Deployment</strong> – Deploy the first version of the application to validate infra readiness.
+          </li>
+          <li>
+            🔄 <strong>CI/CD</strong> – Set up automated pipelines for builds, testing, and deployments across environments.
+          </li>
+          <li>
+            📊 <strong>Monitoring, Logging & Alerts</strong> – Enable observability stack for proactive issue detection and insights.
+          </li>
+          <li>
+            📝 <strong>Documentation</strong> – Capture setup steps, workflows, and guidelines for reproducibility and scale.
+          </li>
+        </ul>
+      </div>
     </div>
+
+    <!-- Slide: Staging Infrastructure -->
+    <div class="slide" id="staging-infrastructure">
+      <h2>Staging Infrastructure</h2>
+      <p class="subtitle">
+        A lightweight replica of production for controlled testing & validation
+      </p>
+    
+      <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+        <!-- Left Column (Text) -->
+        <div style="flex: 1; min-width: 350px">
+          <p><strong>Core Components</strong></p>
+          <ul>
+            <li>
+              <strong>Management Node</strong> — jump server, hosts CI/CD & env setup,
+              can serve as reverse proxy/LB, only externally accessible.
+            </li>
+            <li>
+              <strong>App Nodes</strong> — run backend & frontend, exposed via LB/rev proxy,
+              network-restricted (not directly accessible).
+            </li>
+            <li>
+              <strong>Database & Redis</strong> — DB for staging workloads, Redis inside (cache)
+              or managed (stateful). Both strictly network-protected, no direct local access.
+            </li>
+            <li>
+              <strong>S3 / Object Storage</strong> — used for storing artifacts,
+              static assets, and backups.
+            </li>
+          </ul>
+    
+          <p><strong>Monitoring & Logging</strong></p>
+          <ul>
+            <li><strong>Prometheus + Node Exporter</strong> — system metrics collection</li>
+            <li><strong>Loki</strong> — log aggregation</li>
+            <li><strong>Grafana</strong> — dashboards for metrics & logs</li>
+            <li><strong>Slack Webhook</strong> — sends alerts directly to Slack</li>
+          </ul>
+        </div>
+    
+        <!-- Right Column (Image) -->
+        <div class="diagram" style="flex: 1; min-width: 350px">
+          <img
+            src="./assets/staging-infra.jpg"
+            alt="Staging Infrastructure Diagram"
+          />
+        </div>
+      </div>
+    
+      <div class="legend">
+        Net effect: Staging mirrors production at smaller scale — apps, DB, caches, and storage
+        are network-restricted, accessible only via the management node.
+        It enables CI/CD testing, monitoring, and alerting before production rollout.
+      </div>
+    </div>
+
+
+  <!-- Slide: Production Infrastructure -->
+  <div class="slide" id="production-infrastructure">
+    <h2>Production Infrastructure</h2>
+    <p class="subtitle">
+      Production-grade setup with containerized workloads
+    </p>
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+      <div style="flex: 1; min-width: 350px">
+        <p><strong>Apps Deployment</strong></p>
+        <ul>
+          <li><strong>Dockerized apps</strong> — backend and frontend run in containers</li>
+          <li><strong>K3s cluster</strong> — lightweight Kubernetes used for orchestration</li>
+        </ul>
+
+        <p><strong>K3s Benefits</strong></p>
+        <ul>
+          <li>Lightweight & easy to manage Kubernetes</li>
+          <li>Automated scaling & rolling updates</li>
+          <li>Self-healing workloads with centralized networking</li>
+          <li>Bakes path for scaling with early Kubernetes adoption</li>
+          <li>Cost wise very similar to basic server setup</li>
+          <li>Shows the team has kubernetes experience</li>
+        </ul>
+      </div>
+
+      <!-- Right Column (Image) -->
+      <div style="flex: 1; min-width: 350px; text-align: center;">
+        <div class="diagram">
+          <img
+            src="./assets/prod-infra.jpg"
+            alt="Production Infrastructure Diagram"
+            style="max-width: 100%; height: auto;"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      Net effect: Production extends staging by running apps and monitoring/logging
+      inside <strong>K3s</strong> with Docker containers — enabling scalability,
+      resilience, and modern deployment practices.
+    </div>
+  </div>
+
+  <!-- Slide: Server & COE Guidelines -->
+  <div class="slide" id="server-coe-guidelines">
+    <h2>Server & COE Guidelines</h2>
+    <p class="subtitle">
+      How servers are used, accessed, and managed for staging and production
+    </p>
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+      <div style="flex: 1; min-width: 350px">
+        <p><strong>Server Usage</strong></p>
+        <ul>
+          <li><strong>Management Node</strong> — access entry point for other servers; holds <strong>CI/CD pipelines</strong> and <strong>Redis</strong> for caching.</li>
+          <li><strong>App Nodes</strong> — servers where actual applications are booted and run.</li>
+          <li><strong>Staging servers</strong> — used for standard deployment, similar to a local environment for testing and validation.</li>
+          <li><strong>Production servers</strong> — form a <strong>K3s cluster</strong> where applications are deployed in containers for scalability, resilience, and centralized management.</li>
+        </ul>
+      </div>
+
+      <!-- Right Column -->
+      <div style="flex: 1; min-width: 350px">
+        <p><strong>Server Access</strong></p>
+        <ul>
+          <li>Log in to servers by first accessing the <strong>management node</strong>.</li>
+          <li>From the management node, access the <strong>app servers</strong>.</li>
+          <li>Access is <strong>only allowed for staging environments</strong>.</li>
+          <li><strong>No production access</strong> will be shared.
+            <ul>
+              <li><strong>Exception:</strong> Team Leads (TLs) may get access, but only with <strong>PTC approval</strong>.</li>
+            </ul>
+          </li>
+          <li>Access credentials should <strong>not be shared</strong> with other developers; maximum 1–2 devs per project may have access.</li>
+        </ul>
+
+        <!-- Image Insert -->
+        <div style="margin-top: 1rem; text-align: center;">
+          <img src="./assets/access.jpg" alt="Server Access Flow" style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" />
+          <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Server Access Flow</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      Net effect: Servers are structured for controlled staging access and secure production deployment.  
+    </div>
+  </div>
+
+  <!-- Slide: DB & COE Guidelines -->
+  <div class="slide" id="db-coe-guidelines">
+    <h2>DB & COE Guidelines</h2>
+    <p class="subtitle">
+      How do you access databases
+    </p>
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+      <div style="flex: 1; min-width: 350px">
+        <ul>
+          <li><strong>Databases are inside the VNet</strong> and are not publicly accessible — they can only be reached by applications, not directly from your local machine.</li>
+          <li>If access is required, a <strong>client tool such as pgAdmin or phpMyAdmin</strong> can be provided. 
+            <ul>
+              <li>Direct local DB access will not be shared.</li>
+              <li>Such client access can be enabled with <strong>PTC approval</strong>, but it is not considered a best practice.</li>
+            </ul>
+          </li>
+          <li><strong>Production database access will not be shared</strong>.
+            <ul>
+              <li>In rare cases where frequent Prod DB work is needed, <strong>only the TL will be given access</strong>.</li>
+              <li>Sessions must be <strong>recorded</strong>, or <strong>auditing must be enabled</strong> to ensure accountability.</li>
+            </ul>
+          </li>
+          <li><strong>Staging DBs</strong> are provided for testing and validation, but even here <strong>local unrestricted access is discouraged</strong>.</li>
+          <li>All DB usage must comply with <strong>COE standards</strong> — ensuring security, accountability, and minimal risk of data leaks.</li>
+        </ul>
+      </div>
+
+      <!-- Right Column -->
+      <div style="flex: 1; min-width: 350px; text-align: center;">
+        <img
+          src="./assets/access.jpg"
+          alt="Database Access Flow"
+          style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);"
+        />
+        <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+          Database Access Flow
+        </p>
+      </div>
+    </div>
+
+    <div class="legend">
+      Net effect: Database access is tightly controlled — staging is available with restrictions, production access is highly limited to TLs with auditing, and all access follows COE compliance.  
+    </div>
+  </div>
+
+
+  <!-- Slide: Infra Boot & Config -->
+  <div class="slide" id="infra-boot-config">
+    <h2>How are we booting and configuring the infra?</h2>
+
+    <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+    <div style="flex: 1; min-width: 380px; font-size: 1.05rem; line-height: 1.75;">
+      <p><strong>Infra Bootup ⚡</strong></p>
+      <ul>
+        <li>Most COE projects are <strong>80% on AWS</strong> and <strong>20% on DigitalOcean</strong>.</li>
+        <li>We have <strong>eradicated manual workflows</strong> for infra setup.</li>
+        <li>COE maintains a <strong>common underlying infra</strong> built with <strong>reusable Terraform templates</strong>.</li>
+        <li>For each project, we simply pass variables and Terraform provisions the infrastructure.</li>
+      </ul>
+
+      <p><strong>Infra Config ⚙️</strong></p>
+      <ul>
+        <li>Automates installation of tools like <strong>Node.js, Git</strong>, and other dependencies.</li>
+        <li>Handles <strong>Kubernetes setup</strong> and <strong>cluster creation</strong>.</li>
+        <li>Includes <strong>server hardening</strong> and <strong>network setup</strong> for security.</li>
+        <li>Uses <strong>Ansible reusable templates</strong> for repeatability and consistency.</li>
+      </ul>
+
+      <p><strong>Why this works ✅</strong></p>
+      <ul>
+        <li>Ensures <strong>consistency and speed</strong> across all projects.</li>
+        <li>Reduces human errors and manual intervention.</li>
+        <li>Allows <strong>easy scalability</strong> and repeatability for new projects.</li>
+      </ul>
+    </div>
+
+      <!-- Right Column -->
+      <div style="flex: 1; min-width: 300px; background: #f9f9f9; padding: 1.2rem 1.5rem; border-radius: 10px; font-size: 1rem; line-height: 1.65;">
+        <p><strong>Quick Definitions</strong></p>
+        <ul>
+          <li><strong>Terraform 🌍</strong> – An <em>Infrastructure as Code (IaC)</em> tool that lets us provision and manage infra using declarative configs.</li>
+          <li><strong>Ansible ⚙️</strong> – A <em>Configuration Management tool</em> that automates server setup, software installs, and infra configuration.</li>
+        </ul>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 3rem;">
+          <div>
+            <img src="./assets/terraform.png" 
+                 alt="Terraform Logo" 
+                 style="max-width: 960px; height: auto; display: block; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 10px;" />
+          </div>
+          <div>
+            <img src="./assets/ansible.png" 
+                 alt="Ansible Logo" 
+                 style="max-width: 960px; height: auto; display: block; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 10px;" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+   <!-- Slide: App Deployment -->
+  <div class="slide" id="app-deployment">
+    <h2>App Deployment</h2>
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+
+      <!-- Left Column: App Deployment Steps -->
+      <div style="flex: 1; min-width: 350px; font-size: 1.05rem; line-height: 1.7;">
+        <p><strong>Frontend Deployment (Staging & Production) 🖥️</strong></p>
+        <ul>
+          <li>Similar to local setup: <strong>clone repo</strong>, run <strong>install & build commands</strong>.</li>
+          <li>Set <strong>environment variables</strong>.</li>
+          <li>Execute <strong>stat command using PM2</strong> — keeps app running continuously.</li>
+          <li>Sometimes deployment steps are explained <strong>verbally</strong>.</li>
+        </ul>
+        <br>
+
+        <p><strong>Backend Deployment (Staging & Production) 🛠️</strong></p>
+        <ul>
+          <li><strong>Staging:</strong> Clone, install, build, env setup, and start with PM2.</li>
+          <li><strong>Production:</strong> Dockerize the backend and deploy onto <strong>K3s cluster</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Why Sections -->
+      <div style="flex: 1; min-width: 350px; font-size: 1.05rem; line-height: 1.7;">
+        <p><strong>Why FE only on Server? ⚡</strong></p>
+        <ul>
+          <li>Future plan: move to K3s; currently FE scaling is not a focus.</li>
+          <li>Docker image size is large due to client SDK, so kept on server for now.</li>
+          <li>Easier debugging and iteration for UI changes.</li>
+          <li>Quick deployment cycles without affecting backend orchestration.</li>
+          <li>Keeps frontend deployments lightweight while backend handles heavy logic in K3s.</li>
+        </ul>
+        <br>
+
+        <p><strong>Why BE Staging on Server & Prod on K3s? ⚡</strong></p>
+        <ul>
+          <strong>Staging:</strong> Simple setup; easier to debug; faster time to market; scaling not required.<br>
+          <li>Allows testing <strong>unstable code safely</strong>.</li>
+          <li>Quickly reproduce issues similar to local environment.</li>
+          <li>Faster deployments and rollbacks due to simplicity.</li>
+          <li>Good for feature validation before production.</li>
+          <br>
+          <strong>Production:</strong> Robust, fault-tolerant, scalable setup.<br>
+          <li>Supports <strong>automated scaling</strong> for high load.</li>
+          <li>Centralized monitoring, logging, and alerts.</li>
+          <li>Ensures <strong>reliability and uptime</strong> for clients.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      Net effect: Frontend is deployed directly on servers while backend uses servers for staging and K3s for production, enabling robustness, fault tolerance, and scalability.
+    </div>
+  </div>
+
+  <!-- Slide: Staging CI/CD Workflow -->
+  <div class="slide" id="staging-cicd-workflow">
+    <h2>Staging CI/CD Workflow</h2>
+    <!-- <p class="subtitle">
+      Staging CI/CD Workflow
+    </p> -->
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+      <div style="flex: 1; min-width: 350px">
+        <p><strong>How it works</strong></p>
+        <ul>
+          <li><strong>VCS (GitLab/GitHub) pipelines</strong> are used to trigger Jenkins jobs automatically on code changes.</li>
+          <li><strong>Jenkins handles the major workflow</strong> — build, test, deploy, and integrations.</li>
+          <li>This ensures that the heavy lifting is centralized in Jenkins rather than tied to the VCS provider.</li>
+        </ul>
+
+        <p><strong>Why this approach</strong></p>
+        <ul>
+          <li>Allows flexibility — even if we switch from GitLab to GitHub (or another VCS), <strong>major workflows remain in Jenkins</strong>.</li>
+          <li>Keeps the pipeline <strong>consistent across projects</strong>, independent of the VCS provider.</li>
+          <li>Provides a single point of control for <strong>builds, deployments, and approvals</strong>.</li>
+          <li>Enables <strong>reuse of Jenkins plugins and integrations</strong> across multiple VCS platforms.</li>
+        </ul>
+      </div>
+
+      <!-- Right Column (Image) -->
+      <div style="flex: 1; min-width: 350px; text-align: center;">
+        <img
+          src="./assets/staging-pipeline.jpg"
+          alt="Staging CI/CD Pipeline"
+          style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);"
+        />
+        <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+          Staging CI/CD Pipeline Flow
+        </p>
+      </div>
+    </div>
+
+    <div class="legend">
+      Net effect: VCS pipelines act as lightweight triggers, while Jenkins performs the core CI/CD tasks — ensuring portability, consistency, and flexibility in workflows.  
+    </div>
+  </div>
+
+  <!-- Slide: Production CI/CD Workflow -->
+  <div class="slide" id="production-cicd-workflow">
+    <h2>Production CI/CD Workflow</h2>
+
+    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
+      <!-- Left Column -->
+      <div style="flex: 1; min-width: 350px">
+        <p><strong>How it works</strong></p>
+        <ul>
+          <li><strong>Main branch</strong> is the entry point for production deployments.</li>
+          <li>Pipeline performs <strong>build and test</strong> before deploying to production.</li>
+          <li>A <strong>Docker image</strong> is built, tagged with the latest commit ID, and pushed to the container registry.</li>
+          <li>Deployment is triggered via a <strong>CLI tool</strong> that updates workloads in Kubernetes.</li>
+          <li><strong>Hotfixes</strong> to the main branch are also supported for urgent production issues.</li>
+        </ul>
+
+        <p><strong>Why this approach</strong></p>
+        <ul>
+          <li>Ensures production builds are always <strong>tested and reproducible</strong>.</li>
+          <li>Kubernetes deployments are <strong>automated and versioned</strong> via commit-based Docker tags.</li>
+          <li>Separates staging and production flows for <strong>better reliability and control</strong>.</li>
+          <li>Allows fast and safe <strong>hotfix deployments</strong> without bypassing the main CI/CD process.</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: auto;">
+          <img
+            src="./assets/jenkins.jpg"
+            alt="Jenkins Workflow"
+            style="max-width: 80%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column (Image) -->
+      <div style="flex: 1; min-width: 350px; text-align: center;">
+        <img
+          src="./assets/prod-pipeline.jpg"
+          alt="Production CI/CD Workflow"
+          style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide: Jenkins Hands-On -->
+  <div class="slide" id="jenkins-hands-on">
+    <h2>Jenkins Hands-On 🛠️</h2>
+
+    <div class="content" style="font-size: 1.05rem; line-height: 1.3; margin-top: 0.5rem;">
+      Practical exposure to CI/CD workflows, job creation, and pipeline execution with Jenkins.
+    </div>
+    
+    <div style="margin-top: 0.5rem; text-align: center;">
+      <img src="./assets/jenkins-dashboard.png" alt="Jenkins Dashboard" style="max-width: 60%; height: auto;" />
+    </div>
+    
+
+    <div class="legend">
+      Net effect: Understand and apply Jenkins pipelines for automated build, test, and deployment workflows.
+    </div>
+  </div>
+
+  <!-- Slide: Monitoring & Logging-->
+  <div class="slide" id="monitoring-logging">
+    <h2>Monitoring & Logging Tools</h2>
+  
+    <div class="content" style="display: flex; gap: 3rem; margin-top: 1rem; flex-wrap: wrap; align-items: flex-start;">
+      
+      <!-- Left Column: Text -->
+      <div style="flex: 1; min-width: 300px; font-size: 1.05rem; line-height: 1.5;">
+        <p>
+          Monitoring and logging are essential to ensure system health, detect issues early, 
+          and maintain observability across infrastructure and applications. 
+          Alerts help respond proactively before customers are affected.
+        </p>
+        <p><strong>Tools we use:</strong></p>
+        <ul>
+          <li>Prometheus — collects system and application metrics.</li>
+          <li>Grafana — visualizes metrics with dashboards.</li>
+          <li>Loki — aggregates and stores logs for querying.</li>
+          <li>Uptime Kuma — monitors service uptime and alerts on failures.</li>
+          <li>Blackbox — monitors external endpoints and API availability.</li>
+        </ul>
+      </div>
+  
+      <!-- Right Column: Images -->
+      <div style="flex: 1; min-width: 250px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; justify-items: center; align-items: center;">
+        <div style="text-align: center;">
+          <img src="./assets/prometheus.png" alt="Prometheus" style="max-width: 140px; height: auto;" />
+          <p>Prometheus</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./assets/grafana.png" alt="Grafana" style="max-width: 140px; height: auto;" />
+          <p>Grafana</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./assets/loki.png" alt="Loki" style="max-width: 140px; height: auto;" />
+          <p>Loki</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="./assets/uptime.png" alt="Uptime Kuma" style="max-width: 140px; height: auto;" />
+          <p>Uptime Kuma</p>
+        </div>
+        <div style="text-align: center; grid-column: span 2;">
+          <img src="./assets/blackbox.png" alt="Blackbox" style="max-width: 140px; height: auto;" />
+          <p>Blackbox</p>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  
+  <!-- Slide: Monitoring & Logging Sample View-->
+  <div class="slide" id="monitoring-logging-sample">
+    <h2 style="text-align: center;">Monitoring and Logging Sample View</h2>
+  
+    <div class="content" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
+  
+      <!-- First row: Monitoring + Logging -->
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
+        <img src="./assets/monitoring-view.png" alt="Monitoring View" style="width: 100%; height: auto;" />
+        <p>Monitoring View</p>
+      </div>
+  
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
+        <img src="./assets/logging-view.png" alt="Logging View" style="width: 100%; height: auto;" />
+        <p>Logging View</p>
+      </div>
+  
+      <!-- Second row: Uptime -->
+      <div style="text-align: center; flex: 1 1 90%; max-width: 90%; margin-top: 2rem;">
+        <img src="./assets/uptime-view.png" alt="Uptime View" style="width: 100%; height: auto;" />
+        <p>Uptime View</p>
+      </div>
+  
+    </div>
+  </div>
+
+  <!-- Slide: Monitoring & Logging Demo-->
+  <div class="slide" id="monitoring-logging-handson">
+    <h2 style="text-align: center;">Monitoring & Logging Handson</h2>
+  
+    <div class="content" style="margin-top: 2rem; font-size: 1.1rem; line-height: 1.6;">
+      <p>
+        In this session, we will demonstrate how and where to locate logs on these dashboards. 
+        You will learn to navigate the monitoring and logging tools effectively and identify key metrics and events.
+      </p>
+  
+      <ul style="margin-top: 1rem;">
+        <li>Locate system and application logs on the monitoring dashboard</li>
+        <li>Understand different log types and their significance</li>
+        <li>Identify key performance metrics and alerts</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide: Alerts and Notifications Sample-->
+  <div class="slide" id="alerts-and-notifications-sample">
+    <h2 style="text-align: center;">Alerts and Notifications Overview</h2>
+  
+    <div class="content" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
+  
+      <!-- First row: Uptime + Jenkins -->
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
+        <img src="./assets/uptime-alert.png" alt="Uptime Alert" style="width: 100%; height: auto;" />
+        <p>Uptime Alert</p>
+      </div>
+  
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
+        <img src="./assets/jenkins-alert.png" alt="Jenkins Alert" style="width: 100%; height: auto;" />
+        <p>Jenkins Alert</p>
+      </div>
+  
+      <!-- Second row: Resource + DB Backup -->
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%; margin-top: 2rem;">
+        <img src="./assets/resource-alert.png" alt="Resource Alert" style="width: 100%; height: auto;" />
+        <p>Resource Alert</p>
+      </div>
+  
+      <div style="text-align: center; flex: 1 1 45%; max-width: 45%; margin-top: 2rem;">
+        <img src="./assets/db-backup-alert.png" alt="DB Backup Alert" style="width: 100%; height: auto;" />
+        <p>DB Backup Alert</p>
+      </div>
+  
+    </div>
+  </div>
+  
+  
 
     <!-- Slide 13: When to Use What -->
     <div class="slide" id="when-to-use-what">
