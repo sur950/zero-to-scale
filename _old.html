@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From Zero to Scale</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: #f8fafc;
+        color: #111827;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem 2rem;
+        box-sizing: border-box;
+        flex-direction: column;
+        justify-content: space-between;
+        animation: fadeIn 0.6s ease;
+        overflow-y: auto;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 1rem 0;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        background: linear-gradient(90deg, #2563eb, #16a34a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+      }
+
+      .subtitle {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        color: #374151;
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .content {
+        flex: 1;
+        max-width: 100%;
+        margin: 0 auto;
+        font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      .diagram {
+        flex-shrink: 0;
+        margin: 1.5rem auto;
+        width: 100%;
+        max-width: 1000px;
+        text-align: center;
+      }
+
+      .diagram img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px dashed #d1d5db;
+        background: #f9fafb;
+      }
+
+      .legend {
+        text-align: center;
+        margin: 1rem auto;
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        color: #374151;
+      }
+
+      .split-two-col {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        justify-content: center;
+        margin: 1.5rem 0;
+        flex-wrap: wrap;
+      }
+
+      .split-two-col pre {
+        flex: 1;
+        min-width: 320px;
+        max-width: 45%;
+        background: #1e1e1e;
+        color: #f5f5f5;
+        padding: 1rem;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      .split-two-col .content {
+        flex: 1;
+        min-width: 320px;
+        max-width: 50%;
+      }
+
+      @media (max-width: 768px) {
+        .slide {
+          padding: 1rem;
+        }
+        .content {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Slide 1: Title -->
+    <div class="slide active" id="title-slide">
+      <h1>From Zero to Scale</h1>
+      <p class="subtitle">The Mindset of System Building</p>
+      <div class="diagram">
+        <img src="./assets/scaling-journey.jpg" alt="Scaling Journey Diagram" />
+      </div>
+      <div class="content" style="text-align: center">
+        <p>We’ll start small and evolve step by step.</p>
+        <p>
+          Each bottleneck we encounter will teach us
+          <strong>how to scale reliably</strong>.
+        </p>
+      </div>
+      <div class="legend">Design for today, prepare for tomorrow.</div>
+    </div>
+
+    <!-- Slide 2: Single Server Setup -->
+    <div class="slide" id="single-server-setup">
+      <h2>Single Server Setup</h2>
+      <p class="subtitle">
+        The simplest design — fast to launch, but fragile in production
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/single-server.jpg"
+          alt="Single Server Setup Diagram"
+        />
+      </div>
+      <div
+        class="content"
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          align-items: start;
+        "
+      >
+        <div>
+          <p>
+            At the beginning, it’s common to run the entire system on a single
+            server:
+          </p>
+          <ul>
+            <li><strong>Application Logic</strong> → Handles all requests</li>
+            <li>
+              <strong>Database</strong> → Stores all the data on the same
+              machine
+            </li>
+            <li>
+              <strong>Cache (optional)</strong> → In-memory storage inside the
+              server
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p>
+            This setup is <strong>perfect for hackathons or MVPs</strong>, but
+            has key drawbacks:
+          </p>
+          <ul>
+            <li>
+              <strong>Single Point of Failure</strong> → If the server crashes,
+              everything goes down
+            </li>
+            <li>
+              <strong>Limited Scaling</strong> → Bound by one machine’s CPU,
+              RAM, and disk
+            </li>
+            <li>
+              <strong>No Redundancy</strong> → One copy of everything, no
+              backups or failover
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend">
+        ✅ Simple to start · 🚫 Hard to scale · 🚫 Risk of downtime<br />
+        <em
+          >💡 Think of it like a house on a single wooden pole: easy to build,
+          risky to sustain.</em
+        >
+      </div>
+    </div>
+
+    <!-- Slide 3: Split the App & the Database -->
+    <div class="slide" id="split-app-database">
+      <h2>Split the App & the Database</h2>
+      <p class="subtitle">
+        First real scale move: separate concerns & isolate workloads
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/split-the-app.jpg"
+          alt="Split App and Database Diagram"
+        />
+      </div>
+      <div class="content">
+        <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
+          <div style="flex: 1; min-width: 320px">
+            <p><strong>Why this helps</strong></p>
+            <ul>
+              <li>
+                <strong>Different workloads</strong> — App (CPU/logic/sessions)
+                vs DB (I/O/queries/indexes)
+              </li>
+              <li>
+                <strong>Independent tuning</strong> — scale CPU for App,
+                IOPS/RAM for DB
+              </li>
+              <li>
+                <strong>Horizontal headroom</strong> — add App servers later
+                behind an LB
+              </li>
+              <li>
+                <strong>Fault/Perf isolation</strong> — heavy app spikes don’t
+                starve the DB process
+              </li>
+              <li>
+                <strong>Security & access control</strong> — DB on a private
+                subnet, tighter policies
+              </li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 320px">
+            <p><strong>Trade-offs / risks</strong></p>
+            <ul>
+              <li>
+                <strong>DB is still a single point of failure</strong> (next:
+                replicas & failover)
+              </li>
+              <li>
+                <strong>Network latency & reliability</strong> between App ↔ DB
+                (plan pooling, retries, timeouts)
+              </li>
+              <li>
+                <strong>Operational complexity</strong> — backups, schema
+                changes, monitoring now matter more
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        Net effect: App tier can scale independently; the DB becomes the next
+        bottleneck we’ll address.
+      </div>
+    </div>
+
+    <!-- Slide 4: Event-Driven Background Queues -->
+    <div class="slide" id="event-driven-queues">
+      <h2>Event-Driven Architecture & Background Queues</h2>
+      <p class="subtitle">Absorb traffic spikes & decouple real-time flows</p>
+      <div class="diagram">
+        <img
+          src="./assets/event-driven-bg-queues.jpg"
+          alt="Event Driven Queues Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          Some workloads don’t need to run inline with user requests. Enter
+          <strong>queues & background workers</strong>:
+        </p>
+        <ul>
+          <li>🛒 Order placed → background service sends confirmation email</li>
+          <li>📷 Image uploaded → worker generates thumbnails</li>
+          <li>📊 Analytics → batch jobs process events asynchronously</li>
+        </ul>
+
+        <p><strong>Benefits:</strong></p>
+        <ul>
+          <li>⚡ Smooths spikes by buffering work</li>
+          <li>⚡ Improves user experience (fast API responses)</li>
+          <li>⚡ Enables retries & dead-letter handling</li>
+        </ul>
+
+        <p><strong>Challenges:</strong></p>
+        <ul>
+          <li>Requires monitoring of queue depth & worker health</li>
+          <li>Ordering guarantees not always trivial</li>
+          <li>Retry storms possible if not tuned</li>
+        </ul>
+      </div>
+      <div class="legend">
+        ✅ Async processing · ✅ Absorbs spikes · ⚠️ Requires strong
+        observability
+      </div>
+    </div>
+
+    <!-- Slide 7: Scaling the Application Layer -->
+    <div class="slide" id="scaling-app-layer">
+      <h2>Scaling the Application Layer</h2>
+      <p class="subtitle">Why we scale web/app servers before the database</p>
+      <div class="diagram">
+        <img
+          src="./assets/scaling-app-layer.jpg"
+          alt="Scaling Application Layer Diagram"
+        />
+      </div>
+      <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 280px">
+          <p><strong>Why scale servers before the DB?</strong></p>
+          <ul>
+            <li>
+              <strong>Cost & speed:</strong> adding stateless app nodes behind
+              an LB is cheap and fast.
+            </li>
+            <li>
+              <strong>Blast-radius reduction:</strong> web spikes are absorbed
+              by more workers; DB gets steadier load.
+            </li>
+            <li>
+              <strong>Latency wins first:</strong> app-tier saturation often
+              drives p95 latency & timeouts before DB saturation.
+            </li>
+            <li>
+              <strong>Keeps options open:</strong> you can then tackle DB
+              (replicas/shards) with less pressure.
+            </li>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 280px">
+          <p><strong>Metrics to watch (decision triggers)</strong></p>
+          <ul>
+            <li>
+              App CPU ≥ ~70–80% sustained; thread pool saturation; queue depth
+              rising
+            </li>
+            <li>
+              p95/p99 latency climbing under load; 5xx/timeout rate increasing
+            </li>
+            <li>Per-node RPS near safe ceiling; autoscaler thrashing</li>
+            <li>
+              DB still healthy (connections/timeouts OK) → scale app first
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend">
+        ✅ LB + more app nodes → instant capacity & HA · ✅ Stabilizes latency
+        under spikes · 🔜 Then scale reads/writes at the DB layer
+      </div>
+    </div>
+
+    <!-- Slide 8: Making Applications Stateless -->
+    <div class="slide" id="making-app-stateless">
+      <h2>Making Applications Stateless</h2>
+      <p class="subtitle">Scaling freely by moving state out of the web tier</p>
+      <div class="diagram">
+        <img
+          src="./assets/making-app-stateless.jpg"
+          alt="Stateless Applications Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          <strong>Problem:</strong> Stateful apps tie sessions or user data to a
+          specific server → load balancers can break sessions (user logs in on
+          App A, next request goes to App B → looks logged out).
+        </p>
+
+        <p>
+          <strong>Solution:</strong> Externalize state. Store sessions in a
+          shared <strong>Redis cluster</strong>, <strong>database</strong>, or
+          use <strong>stateless JWTs</strong>. This makes servers
+          interchangeable.
+        </p>
+
+        <div
+          style="display: flex; gap: 3rem; margin-top: 1.5rem; flex-wrap: wrap"
+        >
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>⚡ Any request can hit any server → better LB efficiency</li>
+              <li>⚡ Auto-scaling works seamlessly</li>
+              <li>⚡ Sessions survive server restarts</li>
+              <li>⚡ Improved reliability and elasticity</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Extra dependency on external state store</li>
+              <li>Network overhead for every session read/write</li>
+              <li>APIs must be idempotent & fault-tolerant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        🌍 User → LB → Any App → Shared Session Store → DB<br />
+        ✅ Stateless servers scale freely · ✅ Sessions survive crashes · ⚠️
+        Must manage external dependencies
+      </div>
+    </div>
+
+    <!-- Slide 9: Adding a Caching Layer -->
+    <div class="slide" id="adding-caching-layer">
+      <h2>Adding a Caching Layer</h2>
+      <p class="subtitle">Accelerating reads and shielding the database</p>
+      <div class="diagram">
+        <img
+          src="./assets/adding-cache-layer.jpg"
+          alt="Caching Layer Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          Even with replicas, repeated queries can overload the DB. A
+          <strong>cache</strong> (Redis, Memcached) serves <em>hot data</em> in
+          milliseconds, massively improving performance.
+        </p>
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>⚡ Sub-ms responses (vs 10–50ms DB queries).</li>
+              <li>⚡ Reduces DB load by 60–80%.</li>
+              <li>⚡ Handles traffic spikes gracefully.</li>
+              <li>⚡ Great for sessions, profiles, feeds.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Cache invalidation is <strong>notoriously hard</strong>.</li>
+              <li>Memory is limited → only hot data fits.</li>
+              <li>Need policies: TTL, LRU, write-through, write-back.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Measure</strong></p>
+            <ul>
+              <li>Cache hit ratio (aim ≥ 80%).</li>
+              <li>DB QPS drop after caching.</li>
+              <li>Latency reduction (p95 response times).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        ✅ Sub-ms responses · ✅ DB load reduced · ⚠️ Invalidation is tricky
+      </div>
+    </div>
+
+    <!-- Slide 10: Scaling the Database (Replication) -->
+    <div class="slide" id="scaling-database-replication">
+      <h2>Scaling the Database: Replication</h2>
+      <p class="subtitle">
+        Separate <strong>reads</strong> and <strong>writes</strong> across
+        primary and replicas
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/scaling-database.jpg"
+          alt="Scaling Database with Replication Diagram"
+        />
+      </div>
+      <div class="content" style="max-width: 1000px; margin: 0 auto">
+        <p>
+          Multiple app servers remove compute bottlenecks, but a
+          <strong>single primary DB</strong> can still limit throughput. The
+          next step is to add <strong>read replicas</strong>, distributing
+          <strong>SELECTs</strong> while keeping
+          <strong>writes</strong> centralized.
+        </p>
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>Scales read-heavy workloads (APIs, timelines, feeds).</li>
+              <li>Isolates backups & analytics from the primary.</li>
+              <li>
+                Failover path: promote a healthy replica if the primary dies.
+              </li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Watch-outs</strong></p>
+            <ul>
+              <li>Replication lag → stale reads possible.</li>
+              <li>
+                Writes still funnel into the primary (bottleneck persists).
+              </li>
+              <li>Automated failover & reparenting require planning.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Measure</strong></p>
+            <ul>
+              <li>Replica lag (avg, p95, max).</li>
+              <li>Read split: % to replicas vs primary.</li>
+              <li>
+                Primary CPU/IO and slow-query rate before & after replicas.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        ✅ Read scaling & reliability ↑ · ⚠️ Stale reads possible · 🛠️ Plan for
+        failover & reparenting
+      </div>
+    </div>
+
+    <!-- Slide 11: The Big Picture -->
+    <div class="slide" id="big-picture">
+      <h2>The Big Picture</h2>
+      <p class="subtitle">
+        How all the parts fit together into a scalable system
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/big-picture.jpg"
+          alt="Big Picture Architecture Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          From prototype to production at scale, each step addresses a
+          bottleneck and lays the foundation for the next.
+        </p>
+        <p>
+          Together, they form a <strong>playbook</strong> for reliable scaling:
+        </p>
+        <ul>
+          <li>Start simple, validate fast</li>
+          <li>Split workloads & isolate failure domains</li>
+          <li>Scale horizontally (apps, DBs, caches)</li>
+          <li>Secure & govern at the edge</li>
+          <li>Make services stateless & observable</li>
+          <li>Adopt async & partition/shard when truly needed</li>
+        </ul>
+      </div>
+      <div class="legend">
+        Scaling isn’t a one-shot project — it’s a continuous journey.
+      </div>
+    </div>
+
+    <!-- Slide 21: Stateless Applications - Case Studies & Practices -->
+    <div class="slide" id="stateless-case-studies">
+      <h2 style="margin-bottom: 0.5rem;">Stateless Applications: Case Studies & Practices</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Real-world examples and coding practices</p>
+      <div class="content">
+        <!-- Case Studies -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="margin-bottom: 0.5rem;">Case Studies</h3>
+          <ul style="margin: 0;">
+            <li>
+              <strong>Netflix:</strong> Externalized session state to enable global scaling.
+              <a href="https://netflixtechblog.com/" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Shopify:</strong> Uses Redis for distributed session storage.
+              <a href="https://shopify.engineering/" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Google APIs:</strong> Widely use JWT tokens for stateless authentication.
+            </li>
+          </ul>
+        </div>
+        <!-- Coding Practices -->
+        <div>
+          <h3 style="margin-bottom: 0.5rem;">Coding Practices</h3>
+          <ul style="margin: 0;">
+            <li>
+              <strong>Externalize sessions:</strong> Use shared stores like Redis or databases for session management.
+            </li>
+            <li>
+              <strong>Use JWTs:</strong> Implement stateless authentication with JSON Web Tokens.
+            </li>
+            <li>
+              <strong>Idempotent APIs:</strong> Ensure APIs can handle retries without causing duplicate operations.
+            </li>
+            <li>
+              <strong>Environment-driven configs:</strong> Store critical configurations in environment variables.
+            </li>
+            <li>
+              <strong>Decouple state:</strong> Avoid storing user-specific data in memory on app servers.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend" style="margin-top: 1rem;">
+        ✅ Learn from real-world examples · ✅ Follow best practices for stateless design
+      </div>
+    </div>
+
+    <!-- Slide 22: API Gateway + Edge Security -->
+    <div class="slide" id="api-gateway-edge-security">
+      <h2>API Gateway + Edge Security</h2>
+      <p class="subtitle">
+        Centralized entrypoint for auth, rate limits, routing, and protection
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/api-gateway-edge-security.jpg"
+          alt="API Gateway + Edge Security Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          The <strong>API Gateway</strong> is the
+          <em>first line of defense</em> and
+          <em>centralized control plane</em> for API traffic. It sits
+          <strong>in front of the Load Balancer</strong>, filtering, securing,
+          and routing requests <em>before</em> they reach your apps.
+        </p>
+
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>🔑 Centralized authentication & authorization (OAuth/JWT)</li>
+              <li>🚦 Rate limiting & quotas enforced at the edge</li>
+              <li>🛡️ WAF / DDoS protection before hitting apps</li>
+              <li>🧭 Smart routing by path, headers, or device</li>
+              <li>📈 Unified metrics, logging & tracing</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Gateway is critical → must be highly available</li>
+              <li>Misconfigured policies can block legit traffic</li>
+              <li>Rolling out new rules requires careful testing</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top: 1rem">
+          <strong>Why after LB?</strong><br />
+          Load Balancer ensures <em>scalability & availability</em>. At larger
+          scale, you also need <em>security & governance</em>. An API Gateway
+          prevents duplicating security logic across app servers and simplifies
+          compliance and observability.
+        </p>
+      </div>
+      <div class="legend">
+        🌍 User → Gateway (secure) → LB (scale) → Apps (logic) → Cache/DB
+        (data)<br />
+        ✅ Security first · ✅ Simplifies services · ✅ Better observability
+      </div>
+    </div>
+
+    <!-- Slide 23: Using a Content Delivery Network (CDN) -->
+    <div class="slide" id="using-cdn">
+      <h2>Using a Content Delivery Network (CDN)</h2>
+      <p class="subtitle">Speeding up static asset delivery worldwide</p>
+      <div class="diagram">
+        <img src="./assets/using-cdn.jpg" alt="CDN Diagram" />
+      </div>
+      <div class="content">
+        <p>
+          A <strong>Content Delivery Network</strong> accelerates delivery of
+          static content (CSS, JS, images, videos) by serving them from
+          <em>edge servers</em> close to the user.
+        </p>
+
+        <div
+          style="display: flex; gap: 3rem; margin-top: 1.5rem; flex-wrap: wrap"
+        >
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>⚡ Edge delivery cuts latency (200ms → &lt;30ms typical)</li>
+              <li>⚡ Offloads 50–90% traffic from origin servers</li>
+              <li>⚡ Absorbs spikes (launch days, viral content)</li>
+              <li>⚡ Improves UX globally → same speed in US, India, EU</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Cache invalidation is hard (assets must propagate fast)</li>
+              <li>Extra costs at scale</li>
+              <li>Backend still needed for dynamic data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        🌍 User → CDN (edge) → Origin on miss → LB → Apps → DB<br />
+        ✅ Lower latency · ✅ Server offload · ⚠️ Invalidation complexity
+      </div>
+    </div>
+
+    <!-- Slide 24: API Gateway vs CDN -->
+    <div class="slide" id="api-gateway-vs-cdn">
+      <h2>API Gateway vs CDN</h2>
+      <p class="subtitle">When to use each and their respective roles</p>
+      <div class="content">
+        <div style="margin-bottom: 1.5rem;">
+          <h3>When to Use an API Gateway</h3>
+          <ul>
+            <li>🔒 Centralized authentication and authorization (e.g., OAuth, JWT).</li>
+            <li>🚦 Enforce rate limiting and quotas at the edge.</li>
+            <li>🛡️ Protect APIs with WAF and DDoS mitigation.</li>
+            <li>🧭 Route requests intelligently based on headers, paths, or devices.</li>
+            <li>📈 Aggregate metrics, logs, and traces for observability.</li>
+          </ul>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+          <h3>When to Use a CDN</h3>
+          <ul>
+            <li>⚡ Accelerate delivery of static assets (CSS, JS, images, videos).</li>
+            <li>🌍 Reduce latency by serving content from edge servers close to users.</li>
+            <li>📉 Offload traffic from origin servers, reducing backend load.</li>
+            <li>🚀 Handle traffic spikes efficiently (e.g., product launches, viral content).</li>
+            <li>📊 Improve user experience globally with consistent performance.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Case Studies</h3>
+          <ul>
+            <li>
+              <strong>Stripe:</strong> Enforces quotas and authentication at the edge using an API Gateway.
+              <a href="https://stripe.com/docs/api" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Netflix:</strong> Routes requests per device/app version using Zuul API Gateway.
+              <a href="https://netflixtechblog.com/netflix-zuul-2-the-netflix-api-gateway-reimagined-41d0f0e8c1f2" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Netflix Open Connect:</strong> Uses a custom CDN for video delivery.
+              <a href="https://netflixtechblog.com/netflix-open-connect-821f7b4d308c" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Stack Overflow:</strong> Reduced response times worldwide via Cloudflare CDN.
+              <a href="https://stackoverflow.blog/2013/06/19/serving-stack-overflow-through-cloudflare/" target="_blank">Source</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend" style="margin-top: 1rem;">
+        ✅ API Gateway for API traffic control · ✅ CDN for static asset delivery
+      </div>
+    </div>
+
+    <!-- Slide 25: Database Partitions & Shards -->
+    <div class="slide" id="database-partitions-shards">
+      <h2>Database Partitions & Shards</h2>
+      <p class="subtitle">Scaling beyond a single database node</p>
+      <div class="diagram">
+        <img
+          src="./assets/db-partitions-shards.jpg"
+          alt="Database Partitions and Shards Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          When one DB server can’t hold the data or handle the write QPS, we
+          <strong>partition (shard) the database</strong>:
+        </p>
+        <ul>
+          <li>
+            🔹 Horizontal partitioning → split rows across multiple DBs (by
+            user_id, region, etc.)
+          </li>
+          <li>🔹 Vertical partitioning → split tables by feature/domain</li>
+        </ul>
+
+        <p><strong>Benefits:</strong></p>
+        <ul>
+          <li>🚀 Infinite scaling potential (add shards as data grows)</li>
+          <li>🚀 Isolates hot partitions (e.g., power users in social apps)</li>
+        </ul>
+
+        <p><strong>Challenges:</strong></p>
+        <ul>
+          <li>
+            🧩 Complex routing logic (apps must know where each record lives)
+          </li>
+          <li>🛠️ Cross-shard queries are expensive & difficult</li>
+          <li>⚠️ Rebalancing shards is a hard ops problem</li>
+        </ul>
+      </div>
+      <div class="legend">
+        ✅ Scales beyond single DB limits · ⚠️ Complexity ↑ · ⚠️ Requires custom
+        routing logic
+      </div>
+    </div>
+
+    <!-- Slide 26: Database Scaling - Partitions & Shards -->
+    <div class="slide" id="database-scaling-partitions">
+      <h2>Database Scaling: Partitions & Shards</h2>
+      <p class="subtitle">When and how to scale databases for data-heavy applications</p>
+      <div class="content">
+        <!-- Use Cases -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3>Use Cases for Partitions & Shards</h3>
+          <ul>
+            <li>📊 Applications with massive datasets (e.g., social networks, analytics platforms).</li>
+            <li>⚡ Workloads with high write throughput (e.g., financial transactions, IoT data).</li>
+            <li>🌍 Geo-distributed systems requiring data locality (e.g., regional user data).</li>
+            <li>🚀 Isolating hot partitions (e.g., power users in social apps).</li>
+          </ul>
+        </div>
+        <!-- Considerations -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3>Key Considerations for Database Scaling</h3>
+          <ul>
+            <li>🧩 Complex routing logic: Applications must know where each record resides.</li>
+            <li>⚠️ Cross-shard queries: Expensive and difficult to optimize.</li>
+            <li>🛠️ Rebalancing shards: A challenging operational task.</li>
+            <li>📈 Monitoring: Track shard health, replication lag, and query performance.</li>
+            <li>🔒 Data consistency: Plan for eventual consistency or distributed transactions.</li>
+          </ul>
+        </div>
+        <!-- Case Studies -->
+        <div>
+          <h3>Case Studies</h3>
+          <ul>
+            <li>
+              <strong>Instagram:</strong> Scaled their feed system using MySQL partitions and sharding.
+              <a href="https://instagram-engineering.com/building-instagram-feed-with-mysql-8b4ab9c8e0d2" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>MySQL:</strong> Provides built-in support for read replicas and partitioning.
+              <a href="https://dev.mysql.com/doc/mysql-shell/8.0/en/mysql-shell-read-replicas.html" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Percona:</strong> Offers insights into different MySQL replication and sharding solutions.
+              <a href="https://www.percona.com/blog/different-mysql-replication-solutions/" target="_blank">Source</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend" style="margin-top: 1rem;">
+        ✅ Infinite scaling potential · ⚠️ Complexity ↑ · 🛠️ Requires careful planning
+      </div>
+    </div>
+
+    <!-- Slide 27: From Monolith to Microservices -->
+    <div class="slide" id="monolith-to-microservices">
+      <h2>From Monolith to Microservices</h2>
+      <p class="subtitle">
+        When and why to split a system into smaller services
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/monolith-to-microservices.jpg"
+          alt="Monolith to Microservices Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          As systems grow, a single monolithic codebase becomes harder to
+          manage:
+        </p>
+        <ul>
+          <li>📦 Tight coupling → small changes risk breaking everything</li>
+          <li>
+            🐢 Slower deployments → regression tests take longer, rollbacks
+            risky
+          </li>
+          <li>
+            🚫 Scaling pain → the entire monolith must scale, not just the
+            bottlenecked part
+          </li>
+        </ul>
+
+        <p>
+          Microservices break the system into independently deployable services:
+        </p>
+        <ul>
+          <li>
+            🔹 Each service has its own code, data store, and scaling policies
+          </li>
+          <li>🔹 Teams can work and deploy independently</li>
+          <li>🔹 Failures isolated (one service crash ≠ whole system crash)</li>
+        </ul>
+
+        <p><strong>When to move?</strong></p>
+        <ul>
+          <li>Engineering velocity slows down in the monolith</li>
+          <li>Different modules have very different scaling requirements</li>
+          <li>
+            Team/org size demands service boundaries (e.g., >50 engineers)
+          </li>
+        </ul>
+      </div>
+      <div class="legend">
+        ✅ Autonomy & scale flexibility · ⚠️ Higher ops complexity · ⚠️ Requires
+        strong observability & DevOps maturity
+      </div>
+    </div>
+
+    <!-- Slide 28: Microservices Architecture -->
+    <div class="slide" id="microservices-architecture">
+      <h2>Microservices Architecture</h2>
+      <p class="subtitle">Independent services for independent scaling</p>
+      <div class="diagram">
+        <img
+          src="./assets/microservices-architecture.jpg"
+          alt="Microservices Architecture Diagram"
+        />
+      </div>
+      <div class="content">
+        <p><strong>Key advantages:</strong></p>
+        <ul>
+          <li>🚀 Services scale independently (payments vs search vs feeds)</li>
+          <li>🔒 Fault isolation improves system resilience</li>
+          <li>⚡ Enables polyglot persistence (right DB for right service)</li>
+          <li>👩‍💻 Faster team velocity & ownership</li>
+        </ul>
+
+        <p><strong>Challenges:</strong></p>
+        <ul>
+          <li>
+            📡 Service-to-service communication (needs service mesh / RPC /
+            gRPC)
+          </li>
+          <li>
+            🛠️ DevOps maturity required (CI/CD, observability, infra automation)
+          </li>
+          <li>
+            🧩 Data consistency harder (distributed transactions, eventual
+            consistency)
+          </li>
+          <li>📊 Monitoring/Tracing across many services is non-trivial</li>
+        </ul>
+      </div>
+      <div class="legend">
+        ✅ Independent scaling · ✅ Faster releases · ⚠️ More operational
+        complexity
+      </div>
+    </div>
+
+    <!-- Slide 29: Key Principles of Scaling -->
+    <div class="slide" id="key-principles-scaling">
+      <h2>Key Principles of Scaling</h2>
+      <p class="subtitle">
+        Distilling the journey from monolith to planet-scale systems
+      </p>
+      <div class="content" style="margin-top: 1.5rem">
+        <ul style="font-size: 1.05rem; line-height: 1.6">
+          <li>
+            ⚡ <strong>Scale horizontally</strong> — add more servers, not just
+            bigger ones
+          </li>
+          <li>
+            📚 <strong>Replicate & cache</strong> — offload hot reads and reduce
+            DB stress
+          </li>
+          <li>
+            🌍 <strong>Push edges out</strong> — CDN, API Gateway, and
+            geo-distribution bring data closer to users
+          </li>
+          <li>
+            🧩 <strong>Decouple systems</strong> — stateless apps,
+            microservices, message queues
+          </li>
+          <li>
+            🔒 <strong>Secure at scale</strong> — API gateways, encryption,
+            authz/authn, compliance
+          </li>
+          <li>
+            🛡️ <strong>Design for failure</strong> — resilience patterns,
+            service mesh, DR/failover
+          </li>
+          <li>
+            📊 <strong>Measure everything</strong> — metrics, logs, tracing
+            guide scaling decisions
+          </li>
+          <li>
+            ⚖️ <strong>Balance cost vs complexity</strong> — not every system
+            needs sharding or multi-region on day 1
+          </li>
+        </ul>
+      </div>
+      <div class="legend">
+        Simplicity · Resilience · Automation · Observability
+      </div>
+    </div>
+
+    <!-- Slide 30: Background Workers & Modular Design -->
+    <div class="slide" id="background-workers">
+      <h2>Background Workers & Modular Design</h2>
+      <p class="subtitle">Building scalable and modular background processing</p>
+      <div class="content">
+        <!-- BullMQ Setup -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3>Existing BullMQ Setup</h3>
+          <pre style="background: #1e1e1e; color: #f5f5f5; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; line-height: 1.4;">
+@Module({
+  imports: [
+    BullModule.registerQueue(...QUEUE_LIST.map((name) => ({ name }))),
+    EmailQueueModule,
+    NotificationQueueModule,
+    CronModule,
+    BullBoardModule.forRoot({
+      route: RouteNames.QUEUES_UI,
+      adapter: ExpressAdapter,
+      boardOptions: {
+        uiConfig: {
+          boardTitle: 'SaleMate Queues',
+        },
+      },
+    }),
+  ],
+  providers: [BackgroundServiceManager],
+  exports: [BackgroundServiceManager],
+})
+export class BackgroundModule {}
+          </pre>
+          <p>
+            This setup demonstrates how to register multiple queues, integrate modules like <strong>EmailQueueModule</strong> and <strong>NotificationQueueModule</strong>, and use BullBoard for monitoring.
+          </p>
+        </div>
+        <!-- Modular Design -->
+        <div>
+          <h3>Importance of Modular Design</h3>
+          <ul>
+            <li>🧩 <strong>Independence:</strong> Each module should handle a specific responsibility (e.g., email, notifications).</li>
+            <li>🔄 <strong>Reusability:</strong> Modules can be reused across different services or projects.</li>
+            <li>🚀 <strong>Ease of Transition:</strong> Modular design simplifies moving from a monolith to microservices.</li>
+            <li>📦 <strong>Encapsulation:</strong> Keep dependencies and logic self-contained within modules.</li>
+            <li>🔍 <strong>Observability:</strong> Ensure each module has proper logging, metrics, and error handling.</li>
+          </ul>
+          <p>
+            By designing modules to be independent and self-contained, you can scale and evolve your architecture more effectively.
+          </p>
+        </div>
+      </div>
+      <div class="legend" style="margin-top: 1rem;">
+        ✅ Modular design simplifies scaling · ✅ Background workers handle async tasks efficiently
+      </div>
+    </div>
+
+    <!-- Slide 31: Existing Monolith Architecture -->
+    <div class="slide" id="monolith-architecture">
+      <h2>Existing Monolith Architecture</h2>
+      <p class="subtitle">
+        App layer and DB layer separated, supported with CoE boilerplate
+      </p>
+
+      <div class="split-two-col">
+        <!-- Left: Boilerplate Code -->
+        <pre>
+    // Apply Helmet Middleware for setting security-related HTTP headers
+    app.use(helmet());
+
+    const configService = app.get(ConfigService<EnvConfig>);
+    const corsOrigins =
+      configService.get<string>('CORS_ORIGINS')?.split(',') || [];
+
+    // Enable CORS with specific settings
+    app.enableCors({
+      origin: corsOrigins,
+      credentials: true,
+      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+      allowedHeaders: 'Content-Type, Accept, Authorization, x-forwarded-for, x-client-ip, x-real-ip, referer, user-agent, x-forwarded-host, x-forwarded-user-agent, referrer, x-forwarded-referer, x-forwarded-origin, origin, host',
+    });
+
+    // Limit Request Size to 1MB
+    app.use(bodyParser.json({ limit: '1mb' }));
+    app.use(bodyParser.urlencoded({ limit: '1mb', extended: true }));
+
+    app.enableVersioning({
+      type: VersioningType.URI,
+      defaultVersion: '1',
+    });
+
+    // Global filters & pipes
+    const errorHandler = app.get(ErrorHandlerService);
+    app.useGlobalFilters(new HttpExceptionFilter(errorHandler));
+    app.useGlobalInterceptors(new TraceIdInterceptor());
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+        transformOptions: { enableImplicitConversion: true },
+      })
+    );
+        </pre>
+
+        <!-- Right: Explanation -->
+        <div class="content">
+          <p>Our current system runs as a <strong>monolith</strong> with:</p>
+          <ul>
+            <li><strong>App Layer</strong> → Handles business logic, request validation, services, and APIs.</li>
+            <li><strong>Database Layer</strong> → Centralized data store with schemas for all modules.</li>
+          </ul>
+
+          <p>We rely on our <strong>CoE boilerplate</strong> to ensure:</p>
+          <ul>
+            <li>✅ Consistent logging, monitoring, and error handling</li>
+            <li>✅ Opinionated structure for controllers, services, repositories</li>
+            <li>✅ Config-driven approach for migrations, seeds, and versioning</li>
+          </ul>
+
+          <p><strong>Where this works better:</strong></p>
+          <ul>
+            <li>🚀 Applications in early growth stages with fewer moving parts</li>
+            <li>📊 Internal admin tools or dashboards</li>
+            <li>🧩 Medium-scale apps where DB + App scaling independently is sufficient</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legend">
+        ✅ CoE boilerplate enforces best practices · ✅ Fast setup for new projects · ⚠️ Limited flexibility at very large scale
+      </div>
+    </div>
+
+    <!-- Slide 32: Redis Cache in Monolith -->
+    <div class="slide" id="redis-cache-monolith">
+      <h2>Redis Cache in Monolith</h2>
+      <p class="subtitle">Enhancing performance with caching</p>
+      <div class="split-two-col">
+        <div>
+          <img src="./assets/redis-cache.png" alt="Redis Cache Diagram" />
+        </div>
+        <pre>
+      async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<any>> {
+        const _request = context.switchToHttp().getRequest();
+        const cacheControl = this.getCacheControl(context);
+
+        // If the cache control is 'no-store',
+        // bypass caching and return fresh response.
+        if (cacheControl === 'no-store') {
+          return next.handle();
+        }
+
+        const key = this.generateCacheKey(context);
+        const cachedResponse = await this.cacheManager.get(key);
+        if (cachedResponse) {
+          return of(cachedResponse);
+        }
+
+        // Handle the request and cache the response if cache control permits.
+        return next.handle().pipe(
+          tap((response) => {
+            // Cache the response unless cache control is 'no-cache'.
+            if (cacheControl !== 'no-cache') {
+              // Determine the TTL(milliseconds) based on cache-control
+              const ttl = this.parseCacheControl(cacheControl);
+              this.cacheManager.set(key, response, ttl);
+            }
+          })
+        );
+      }
+    </pre>
+      </div>
+      <div class="content">
+        <h3>Real-World Use Cases</h3>
+        <ul>
+          <li>
+            <strong>Facebook:</strong> Scaled Memcache to handle billions of requests per second.
+            <a href="https://research.facebook.com/publications/scaling-memcache-at-facebook/" target="_blank">Source</a>
+          </li>
+          <li>
+            <strong>Twitter:</strong> Used caching to handle high traffic spikes and improve response times.
+            <a href="https://blog.twitter.com/engineering/en_us/topics/infrastructure/2022/caching-at-twitter" target="_blank">Source</a>
+          </li>
+        </ul>
+      </div>
+      <div class="legend">
+        ✅ Redis improves performance · ✅ Reduces DB load · ⚠️ Cache invalidation remains a challenge
+      </div>
+    </div>
+
+    <!-- Slide 33: Scaling app layer - Case Studies & Best Practices -->
+    <div class="slide" id="case-studies-best-practices">
+      <h2>Case Studies & Best Practices</h2>
+      <p class="subtitle">Lessons from scaling real-world systems</p>
+      <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+        <!-- Left: Case Studies -->
+        <div style="flex: 1; min-width: 300px; max-width: 45%;">
+          <h3>Case Studies</h3>
+          <ul>
+            <li>
+              <strong>Instagram:</strong> Early on, every request hit load-balancing machines. They moved from DNS round-robin to ELB with multiple NGINX behind it for safer failover and swap-outs.
+              <a href="https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Instagram:</strong> As traffic grew, they expanded to multiple data centers to improve reliability and latency.
+              <a href="https://instagram-engineering.com/instagration-pt-2-scaling-our-infrastructure-to-multiple-data-centers-5745cbad7834" target="_blank">Source</a>
+            </li>
+            <li>
+              <strong>Instagram:</strong> Talks from the founders emphasize scaling out stateless tiers early (ELB/NGINX + app workers) before heavy DB changes.
+              <a href="https://www.youtube.com/watch?v=hnpzNAPiC0E" target="_blank">Video</a>
+            </li>
+          </ul>
+        </div>
+        <!-- Right: Best Practices -->
+        <div style="flex: 1; min-width: 300px; max-width: 45%;">
+          <h3>Best Practices</h3>
+          <ul>
+            <li>
+              <strong>Stateless design:</strong> Ensure app servers are stateless. Use shared session stores (e.g., Redis) or stateless JWTs for user sessions.
+            </li>
+            <li>
+              <strong>Environment-driven configuration:</strong> Critical settings (e.g., DB URLs, API keys) should be driven by environment variables to avoid hardcoding.
+            </li>
+            <li>
+              <strong>Load balancing:</strong> Use a load balancer to distribute traffic evenly across app nodes.
+            </li>
+            <li>
+              <strong>Observability:</strong> Implement logging, metrics, and tracing to monitor app performance and identify bottlenecks.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="legend">
+        ✅ Learn from real-world systems · ✅ Design for statelessness · ✅ Use environment-driven configs
+      </div>
+    </div>
+
+    <script>
+      // Keyboard navigation with query parameter handling
+      const slides = document.querySelectorAll(".slide");
+      let currentSlide = 0;
+
+      // Function to show a slide by index
+      function showSlide(index) {
+        if (index < 0 || index >= slides.length) {
+          return; // Prevent out-of-bounds navigation
+        }
+
+        slides[currentSlide].classList.remove("active");
+        currentSlide = index;
+        slides[currentSlide].classList.add("active");
+
+        // Update the URL query parameter
+        const slideId = slides[currentSlide].id;
+        history.replaceState(null, "", `?id=${slideId}`);
+      }
+
+      // Function to get the slide index by ID
+      function getSlideIndexById(id) {
+        return Array.from(slides).findIndex((slide) => slide.id === id);
+      }
+
+      // Initialize the slide based on the query parameter
+      function initializeSlide() {
+        const params = new URLSearchParams(window.location.search);
+        const slideId = params.get("id");
+
+        if (slideId) {
+          const slideIndex = getSlideIndexById(slideId);
+          if (slideIndex !== -1) {
+            showSlide(slideIndex);
+            return;
+          }
+        }
+
+        // Default to the first slide if no valid query parameter is found
+        showSlide(0);
+      }
+
+      // Event listener for keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        const activeSlide = slides[currentSlide];
+        const isScrollable = activeSlide.scrollHeight > activeSlide.clientHeight;
+
+        if (e.key === "ArrowRight") {
+          // Navigate forward
+          if (currentSlide < slides.length - 1) {
+            showSlide(currentSlide + 1);
+          }
+        } else if (e.key === "ArrowLeft") {
+          // Navigate backward
+          if (currentSlide > 0) {
+            showSlide(currentSlide - 1);
+          }
+        } else if (e.key === "ArrowDown" && isScrollable) {
+          // Scroll down within the current slide
+          activeSlide.scrollBy({ top: 50, behavior: "smooth" });
+        } else if (e.key === "ArrowUp" && isScrollable) {
+          // Scroll up within the current slide
+          activeSlide.scrollBy({ top: -50, behavior: "smooth" });
+        }
+      });
+
+      // Initialize the slide on page load
+      initializeSlide();
+    </script>
+  </body>
+</html>
