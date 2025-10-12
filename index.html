@@ -117,9 +117,18 @@
         <div>
           <p>Drawbacks:</p>
           <ul>
-            <li><strong>Single Point of Failure</strong></li>
-            <li><strong>Limited Scaling</strong></li>
-            <li><strong>No Redundancy</strong></li>
+            <li>
+              <strong>Single Point of Failure</strong> → If the server crashes,
+              everything goes down
+            </li>
+            <li>
+              <strong>Limited Scaling</strong> → Bound by one machine’s CPU,
+              RAM, and disk
+            </li>
+            <li>
+              <strong>No Redundancy</strong> → One copy of everything, no
+              backups or failover
+            </li>
           </ul>
         </div>
       </div>
@@ -133,15 +142,56 @@
       <div class="diagram">
         <img src="./assets/split-the-app.jpg" alt="Split App and Database Diagram" />
       </div>
-      <div class="content">
-        <ul>
-          <li>Different workloads: App (CPU/logic) vs DB (I/O)</li>
-          <li>Independent tuning</li>
-          <li>Horizontal headroom with app servers</li>
-          <li>DB still single point of failure</li>
-        </ul>
+   <div class="content">
+        <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
+          <div style="flex: 1; min-width: 320px">
+            <p><strong>Why this helps</strong></p>
+            <ul>
+              <li>
+                <strong>Different workloads</strong> — App (CPU/logic/sessions)
+                vs DB (I/O/queries/indexes)
+              </li>
+              <li>
+                <strong>Independent tuning</strong> — scale CPU for App,
+                IOPS/RAM for DB
+              </li>
+              <li>
+                <strong>Horizontal headroom</strong> — add App servers later
+                behind an LB
+              </li>
+              <li>
+                <strong>Fault/Perf isolation</strong> — heavy app spikes don’t
+                starve the DB process
+              </li>
+              <li>
+                <strong>Security & access control</strong> — DB on a private
+                subnet, tighter policies
+              </li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 320px">
+            <p><strong>Trade-offs / risks</strong></p>
+            <ul>
+              <li>
+                <strong>DB is still a single point of failure</strong> (next:
+                replicas & failover)
+              </li>
+              <li>
+                <strong>Network latency & reliability</strong> between App ↔ DB
+                (plan pooling, retries, timeouts)
+              </li>
+              <li>
+                <strong>Operational complexity</strong> — backups, schema
+                changes, monitoring now matter more
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="legend">Net effect: App tier can scale independently; DB is next bottleneck</div>
+      <div class="legend">
+        Net effect: App tier can scale independently; the DB becomes the next
+        bottleneck we’ll address.
+      </div>
     </div>
 
     <!-- Slide 4: Event-Driven Queues -->
@@ -160,21 +210,228 @@
       </div>
     </div>
 
-    <!-- Slide 5: Monitoring, Observability, Traceability, Logs -->
-    <div class="slide" id="observability">
-      <h2>Monitoring, Observability, Traceability, Logs</h2>
-      <div class="content" style="text-align:center">
-        <p>Grafana · Prometheus · Loki · Promtail · Tracing</p>
-      </div>
-    </div>
+<!-- Slide 5: Monitoring, Observability, Traceability, Logs -->
+<div class="slide" id="observability">
+  <h2>Monitoring, Observability, Traceability, Logs</h2>
+  <p class="subtitle">You can’t scale what you can’t see</p>
 
-    <!-- Slide 6: Security & Versioning -->
-    <div class="slide" id="security-versioning">
-      <h2>Security & Versioning</h2>
-      <div class="content" style="text-align:center">
-        <p>Secure headers · API versioning · Validation · Configs</p>
-      </div>
-    </div>
+  <div class="diagram" style="margin: 1.5rem auto; max-width: 900px;">
+    <img src="./assets/monitoring.png" alt="Monitoring and Observability Diagram" />
+  </div>
+
+  <div class="content" style="max-width: 900px; margin: 0 auto; text-align: left;">
+    <h3 style="text-align:center; margin-bottom:1rem;">🧩 The Three Layers of Observability</h3>
+
+    <ul style="line-height:1.7;">
+      <li>
+        <strong style="color:#1e3a8a;">Application & Services Layer</strong> —  
+        Every service emits three types of signals:
+        <em>Metrics</em> (how it feels), <em>Logs</em> (what it says), and <em>Traces</em> (where requests go).
+      </li>
+      <li>
+        <strong style="color:#166534;">Telemetry & Data Collection</strong> —  
+        These signals flow through specialized tools:
+        <em>Prometheus</em> collects metrics, <em>Promtail → Loki</em> handle logs, and <em>Jaeger / Tempo</em> trace requests.
+      </li>
+      <li>
+        <strong style="color:#92400e;">Visualization & Correlation</strong> —  
+        <em>Grafana</em> unifies it all into dashboards, alert rules, and real-time insights.
+      </li>
+    </ul>
+
+<h3 style="text-align:center; margin-top:2rem;">📊 What to Look For at Each Layer</h3>
+<table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+  <thead style="background:#f9fafb;">
+    <tr>
+      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">Layer</th>
+      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">What You Check</th>
+      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">🟦 Application</td>
+      <td style="padding:0.6rem;">Is my app healthy and fast?</td>
+      <td style="padding:0.6rem;">Requests per second ↑ 120 | Latency 210 ms | Errors 0.3 %</td>
+    </tr>
+    <tr>
+      <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">🟩 Telemetry</td>
+      <td style="padding:0.6rem;">Is data being collected and stored properly?</td>
+      <td style="padding:0.6rem;">Prometheus scrape ✔️ | Logs ≈ 2 k / s | Traces ≈ 3 k / day</td>
+    </tr>
+    <tr>
+      <td style="padding:0.6rem;">🟨 Visualization</td>
+      <td style="padding:0.6rem;">Can I see and react quickly?</td>
+      <td style="padding:0.6rem;">Grafana dashboard loads 1 s | Alert to Slack &lt; 5 s</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+</div>
+
+<!-- Slide 5B: Reading Observability Metrics -->
+<div class="slide" id="observability-metrics">
+  <h2>Reading Observability Metrics</h2>
+  <p class="subtitle">How to understand what dashboards are telling you</p>
+
+
+  <div class="content" style="max-width:900px; margin:0 auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+      <thead style="background:#f9fafb;">
+        <tr>
+          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">Metric Type</th>
+          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">What It Means</th>
+          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">Example & Reading Tip</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:0.7rem;">🚀 Throughput</td>
+          <td style="padding:0.7rem;">How many requests or jobs your system handles per second/minute.</td>
+          <td style="padding:0.7rem;">120 RPS = healthy traffic.<br/>Sudden drop → possible upstream outage.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.7rem;">⚙️ Latency (p95/p99)</td>
+          <td style="padding:0.7rem;">How long it takes to respond to users. 95% of requests are faster than this.</td>
+          <td style="padding:0.7rem;">p95 = 210 ms → fine.<br/>If p95 > 400 ms → service under load.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.7rem;">❌ Error Rate</td>
+          <td style="padding:0.7rem;">Percentage of failed requests or jobs.</td>
+          <td style="padding:0.7rem;">0.3 % is OK.<br/>> 1 % = investigate logs for spikes or bad deploys.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.7rem;">📊 Resource Usage</td>
+          <td style="padding:0.7rem;">How much CPU, memory, or disk each service consumes.</td>
+          <td style="padding:0.7rem;">CPU 68 % / Mem 75 % = normal.<br/>> 85 % → consider scaling.</td>
+        </tr>
+        <tr>
+          <td style="padding:0.7rem;">🧩 Trace Duration</td>
+          <td style="padding:0.7rem;">End-to-end time for a request across services.</td>
+          <td style="padding:0.7rem;">API → Worker → DB = 480 ms total.<br/>Longer = bottleneck in downstream call.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="legend" style="margin-top:1rem;">
+    Read dashboards like a story: <strong>Throughput</strong> shows load, <strong>Latency</strong> shows speed, <strong>Errors</strong> show pain.
+  </div>
+</div>
+
+
+<!-- Slide 6: Security & Versioning -->
+<div class="slide" id="security-versioning">
+  <h2>Security & Versioning</h2>
+  <p class="subtitle">Protect what you build · Evolve it without breaking users</p>
+
+  <div class="diagram" style="margin: 1.5rem auto; max-width: 900px;">
+    <img src="./assets/security-versioning.png" alt="Security and Versioning Overview" />
+  </div>
+
+  <div class="content" style="max-width:900px; margin:0 auto;">
+    <h3 style="text-align:center; margin-bottom:1rem;">🛡️ Security Essentials (NestJS / Node Apps)</h3>
+
+    <ul style="line-height:1.7;">
+      <li><strong>🔒 Secure HTTP Headers</strong> — use <code>helmet()</code> to enable CSP, X-Frame-Options, HSTS, and XSS protection.</li>
+      <li><strong>🧹 Input Validation</strong> — enforce strict DTO validation with <code>class-validator</code> & sanitize inputs via <code>ValidationPipe</code>.</li>
+      <li><strong>🚦 Rate Limiting</strong> — protect endpoints using <code>@nestjs/throttler</code> or Nginx limits (e.g., 100 req/min).</li>
+      <li><strong>🔑 Secrets & API Keys</strong> — store securely in <code>.env</code> or Vault; never hardcode or commit credentials.</li>
+      <li><strong>🌐 CORS & CSRF</strong> — explicitly whitelist origins; use CSRF tokens for web clients with sessions.</li>
+      <li><strong>📜 Logging & Auditing</strong> — log API access, failures, and auth events to centralized systems like Loki.</li>
+      <li><strong>⚙️ Dependency Hygiene</strong> — run <code>npm audit</code> & automate patching of vulnerable dependencies.</li>
+    </ul>
+
+    <h3 style="text-align:center; margin-top:2rem; margin-bottom:1rem;">📦 Versioning Overview</h3>
+    <ul style="line-height:1.7;">
+      <li><strong>📖 Semantic Versioning</strong> — follow <code>MAJOR.MINOR.PATCH</code> (e.g., 2.3.1). Breaking changes → major bump.</li>
+      <li><strong>🌉 API Versioning</strong> — manage multiple API generations using URI (<code>/v1/users</code>) or header (<code>Accept: v2</code>).</li>
+      <li><strong>⚠️ Deprecation Policy</strong> — return <code>Warning</code> headers; set sunset timelines for old versions.</li>
+      <li><strong>🧩 Config & Schema Versioning</strong> — version your <code>config.{env}.ts</code> & env schemas per release.</li>
+      <li><strong>🗄️ DB Migrations</strong> — version schema using Prisma / TypeORM migrations per release tag.</li>
+      <li><strong>🧾 Release Changelog</strong> — document every version’s API & config changes clearly.</li>
+    </ul>
+  </div>
+
+  <div class="legend" style="margin-top:1rem;">
+    Security prevents damage · Versioning prevents chaos · Both enable safe evolution
+  </div>
+</div>
+
+
+
+
+ <!-- Slide 6B: API Versioning Strategy -->
+<div class="slide" id="api-versioning-strategy">
+  <h2>API Versioning Strategy</h2>
+  <p class="subtitle">Evolve your APIs safely · Support old clients gracefully</p>
+
+  <!-- Code Demo Block -->
+  <div style="background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+              border:1px solid #e2e8f0; border-radius:10px; padding:1rem; max-width:900px;
+              margin:1.5rem auto;">
+    <h3 style="text-align:center; font-size:1rem; margin-bottom:0.5rem; color:#334155;">
+      💡 NestJS Example: Multi-version Controllers
+    </h3>
+    <pre style="background:#f9fafb; padding:1rem; border-radius:8px; font-size:0.9rem; 
+                overflow-x:auto; border:1px solid #e2e8f0; color:#1e293b;">
+// main.ts
+import { VersioningType } from '@nestjs/common';
+
+app.enableVersioning({
+  type: VersioningType.URI, // or VersioningType.HEADER
+});
+
+// users.controller.ts
+@Controller({ path: 'users', version: '1' })
+export class UsersV1Controller {
+  @Get() getAll() {
+    return [{ id: 1, name: 'Alice' }];
+  }
+}
+
+@Controller({ path: 'users', version: '2' })
+export class UsersV2Controller {
+  @Get() getAll() {
+    return [{ id: 1, fullName: 'Alice Johnson', isActive: true }];
+  }
+}
+    </pre>
+    <p style="font-size:0.85rem; color:#475569; margin-top:0.5rem; text-align:center;">
+      Supports both URI (<code>/v2/users</code>) and header-based (<code>Accept-Version: 2</code>) versioning.
+    </p>
+  </div>
+
+  <!-- Strategy Checklist -->
+  <div class="content" style="max-width:900px; margin:0 auto;">
+    <h3 style="text-align:center; margin-top:1.5rem;">🧩 Versioning Strategy Checklist</h3>
+    <ul style="line-height:1.7;">
+      <li><strong>🧮 Semantic Versioning</strong> — maintain <code>MAJOR.MINOR.PATCH</code> (e.g., 2.1.0 → 2.2.0).</li>
+      <li><strong>🛣️ API Versioning</strong> — expose both <code>/v1</code> and <code>/v2</code> routes; migrate clients gradually.</li>
+      <li><strong>📢 Deprecation Policy</strong> — send <code>Warning</code> headers (“v1 to be removed by Jan 2026”).</li>
+      <li><strong>📘 Swagger per Version</strong> — maintain <code>/docs/v1</code> & <code>/docs/v2</code> in Swagger UI.</li>
+      <li><strong>🧪 Version-specific Tests</strong> — regression suite ensures backward compatibility.</li>
+      <li><strong>🕰️ Graceful Sunset</strong> — support 2 active API versions before full retirement.</li>
+      <li><strong>🔄 Backward Compatibility</strong> — deprecate before delete; avoid breaking field removals.</li>
+      <li><strong>🗃️ Schema & Contract Sync</strong> — align DB migrations and OpenAPI contracts per version.</li>
+    </ul>
+
+    <!-- Additional Real-World Strategies -->
+    <h3 style="text-align:center; margin-top:1.5rem;">⚙️ Additional Versioning Strategies</h3>
+    <ul style="line-height:1.7;">
+      <li><strong>🧾 Query Param Versioning</strong> — <code>/users?version=2</code> (simple but less RESTful; used by legacy APIs).</li>
+      <li><strong>📦 Media-Type Versioning</strong> — via header: <code>Accept: application/vnd.api+json;version=2</code> (used by GitHub, Stripe).</li>
+    </ul>
+  </div>
+
+  <div class="legend" style="margin-top:1rem;">
+    Example: <code>/v1/users</code> → legacy schema | <code>/v2/users</code> → enhanced safely
+  </div>
+</div>
+
+
+
 
     <!-- Slide 7: Scaling the Application Layer -->
     <div class="slide" id="scaling-app-layer">
@@ -183,15 +440,49 @@
       <div class="diagram">
         <img src="./assets/scaling-app-layer.jpg" alt="Scaling Application Layer Diagram" />
       </div>
-      <div class="content">
-        <p><strong>Why scale servers before the DB?</strong></p>
-        <ul>
-          <li>Cost & speed: stateless app nodes behind LB are cheap and fast</li>
-          <li>Blast-radius reduction: absorb spikes by adding nodes</li>
-          <li>Latency wins first: app saturation drives timeouts before DB</li>
-        </ul>
+      <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 280px">
+          <p><strong>Why scale servers before the DB?</strong></p>
+          <ul>
+            <li>
+              <strong>Cost & speed:</strong> adding stateless app nodes behind
+              an LB is cheap and fast.
+            </li>
+            <li>
+              <strong>Blast-radius reduction:</strong> web spikes are absorbed
+              by more workers; DB gets steadier load.
+            </li>
+            <li>
+              <strong>Latency wins first:</strong> app-tier saturation often
+              drives p95 latency & timeouts before DB saturation.
+            </li>
+            <li>
+              <strong>Keeps options open:</strong> you can then tackle DB
+              (replicas/shards) with less pressure.
+            </li>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 280px">
+          <p><strong>Metrics to watch (decision triggers)</strong></p>
+          <ul>
+            <li>
+              App CPU ≥ ~70–80% sustained; thread pool saturation; queue depth
+              rising
+            </li>
+            <li>
+              p95/p99 latency climbing under load; 5xx/timeout rate increasing
+            </li>
+            <li>Per-node RPS near safe ceiling; autoscaler thrashing</li>
+            <li>
+              DB still healthy (connections/timeouts OK) → scale app first
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="legend">✅ LB + more app nodes → instant capacity · 🔜 Scale DB later</div>
+      <div class="legend">
+        ✅ LB + more app nodes → instant capacity & HA · ✅ Stabilizes latency
+        under spikes · 🔜 Then scale reads/writes at the DB layer
+      </div>
     </div>
 
     <!-- Slide 8: Making Applications Stateless -->
@@ -202,24 +493,48 @@
         <img src="./assets/making-app-stateless.jpg" alt="Stateless Applications Diagram" />
       </div>
       <div class="content">
-        <p><strong>Problem:</strong> Sessions tied to servers cause breakage under LB.</p>
-        <p><strong>Solution:</strong> Use Redis, DB, or JWTs to store sessions externally.</p>
+        <p>
+          <strong>Problem:</strong> Stateful apps tie sessions or user data to a
+          specific server → load balancers can break sessions (user logs in on
+          App A, next request goes to App B → looks logged out).
+        </p>
+
+        <p>
+          <strong>Solution:</strong> Externalize state. Store sessions in a
+          shared <strong>Redis cluster</strong>, <strong>database</strong>, or
+          use <strong>stateless JWTs</strong>. This makes servers
+          interchangeable.
+        </p>
+
+        <div
+          style="display: flex; gap: 3rem; margin-top: 1.5rem; flex-wrap: wrap"
+        >
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>⚡ Any request can hit any server → better LB efficiency</li>
+              <li>⚡ Auto-scaling works seamlessly</li>
+              <li>⚡ Sessions survive server restarts</li>
+              <li>⚡ Improved reliability and elasticity</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Extra dependency on external state store</li>
+              <li>Network overhead for every session read/write</li>
+              <li>APIs must be idempotent & fault-tolerant</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="legend">✅ Stateless servers scale freely · ⚠️ External dependencies must be managed</div>
+      <div class="legend">
+        🌍 User → LB → Any App → Shared Session Store → DB<br />
+        ✅ Stateless servers scale freely · ✅ Sessions survive crashes · ⚠️
+        Must manage external dependencies
+      </div>
     </div>
 
-    <!-- Slide 8b: Stateless Case Studies -->
-    <div class="slide" id="stateless-case-studies">
-      <h2>Stateless Applications: Case Studies & Practices</h2>
-      <div class="content">
-        <ul>
-          <li>Netflix: externalized sessions</li>
-          <li>Shopify: Redis session store</li>
-          <li>Google APIs: JWT stateless auth</li>
-        </ul>
-      </div>
-      <div class="legend">✅ Learn from real-world examples</div>
-    </div>
 
     <!-- Slide 9: Adding a Caching Layer -->
     <div class="slide" id="adding-caching-layer">
@@ -229,9 +544,44 @@
         <img src="./assets/adding-cache-layer.jpg" alt="Caching Layer Diagram" />
       </div>
       <div class="content">
-        <p>Cache hot data with Redis/Memcached for faster responses and reduced DB load.</p>
+        <p>
+          Even with replicas, repeated queries can overload the DB. A
+          <strong>cache</strong> (Redis, Memcached) serves <em>hot data</em> in
+          milliseconds, massively improving performance.
+        </p>
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>⚡ Sub-ms responses (vs 10–50ms DB queries).</li>
+              <li>⚡ Reduces DB load by 60–80%.</li>
+              <li>⚡ Handles traffic spikes gracefully.</li>
+              <li>⚡ Great for sessions, profiles, feeds.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Cache invalidation is <strong>notoriously hard</strong>.</li>
+              <li>Memory is limited → only hot data fits.</li>
+              <li>Need policies: TTL, LRU, write-through, write-back.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Measure</strong></p>
+            <ul>
+              <li>Cache hit ratio (aim ≥ 80%).</li>
+              <li>DB QPS drop after caching.</li>
+              <li>Latency reduction (p95 response times).</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="legend">✅ Sub-ms responses · ✅ DB load reduced · ⚠️ Invalidation is tricky</div>
+      <div class="legend">
+        ✅ Sub-ms responses · ✅ DB load reduced · ⚠️ Invalidation is tricky
+      </div>
     </div>
 
     <!-- Slide 10: Scaling the Database: Replication -->
@@ -241,10 +591,145 @@
       <div class="diagram">
         <img src="./assets/scaling-database.jpg" alt="Scaling Database with Replication Diagram" />
       </div>
-      <div class="content">
-        <p>Add replicas to handle reads while primary handles writes. Beware replication lag.</p>
+   <div class="content" style="max-width: 1000px; margin: 0 auto">
+        <p>
+          Multiple app servers remove compute bottlenecks, but a
+          <strong>single primary DB</strong> can still limit throughput. The
+          next step is to add <strong>read replicas</strong>, distributing
+          <strong>SELECTs</strong> while keeping
+          <strong>writes</strong> centralized.
+        </p>
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>Scales read-heavy workloads (APIs, timelines, feeds).</li>
+              <li>Isolates backups & analytics from the primary.</li>
+              <li>
+                Failover path: promote a healthy replica if the primary dies.
+              </li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Watch-outs</strong></p>
+            <ul>
+              <li>Replication lag → stale reads possible.</li>
+              <li>
+                Writes still funnel into the primary (bottleneck persists).
+              </li>
+              <li>Automated failover & reparenting require planning.</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <p><strong>Measure</strong></p>
+            <ul>
+              <li>Replica lag (avg, p95, max).</li>
+              <li>Read split: % to replicas vs primary.</li>
+              <li>
+                Primary CPU/IO and slow-query rate before & after replicas.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="legend">✅ Read scaling · ⚠️ Stale reads possible · 🛠️ Plan failover</div>
+      <div class="legend">
+        ✅ Read scaling & reliability ↑ · ⚠️ Stale reads possible · 🛠️ Plan for
+        failover & reparenting
+      </div>
+    </div>
+
+     <div class="slide" id="api-gateway-edge-security">
+      <h2>API Gateway + Edge Security</h2>
+      <p class="subtitle">
+        Centralized entrypoint for auth, rate limits, routing, and protection
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/api-gateway-edge-security.jpg"
+          alt="API Gateway + Edge Security Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          The <strong>API Gateway</strong> is the
+          <em>first line of defense</em> and
+          <em>centralized control plane</em> for API traffic. It sits
+          <strong>in front of the Load Balancer</strong>, filtering, securing,
+          and routing requests <em>before</em> they reach your apps.
+        </p>
+
+        <div
+          style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem"
+        >
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Benefits</strong></p>
+            <ul>
+              <li>🔑 Centralized authentication & authorization (OAuth/JWT)</li>
+              <li>🚦 Rate limiting & quotas enforced at the edge</li>
+              <li>🛡️ WAF / DDoS protection before hitting apps</li>
+              <li>🧭 Smart routing by path, headers, or device</li>
+              <li>📈 Unified metrics, logging & tracing</li>
+            </ul>
+          </div>
+          <div style="flex: 1; min-width: 300px">
+            <p><strong>Challenges</strong></p>
+            <ul>
+              <li>Gateway is critical → must be highly available</li>
+              <li>Misconfigured policies can block legit traffic</li>
+              <li>Rolling out new rules requires careful testing</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top: 1rem">
+          <strong>Why after LB?</strong><br />
+          Load Balancer ensures <em>scalability & availability</em>. At larger
+          scale, you also need <em>security & governance</em>. An API Gateway
+          prevents duplicating security logic across app servers and simplifies
+          compliance and observability.
+        </p>
+      </div>
+      <div class="legend">
+        🌍 User → Gateway (secure) → LB (scale) → Apps (logic) → Cache/DB
+        (data)<br />
+        ✅ Security first · ✅ Simplifies services · ✅ Better observability
+      </div>
+    </div>
+
+        <!-- Slide 11: The Big Picture -->
+    <div class="slide" id="big-picture">
+      <h2>The Big Picture</h2>
+      <p class="subtitle">
+        How all the parts fit together into a scalable system
+      </p>
+      <div class="diagram">
+        <img
+          src="./assets/big-picture.jpg"
+          alt="Big Picture Architecture Diagram"
+        />
+      </div>
+      <div class="content">
+        <p>
+          From prototype to production at scale, each step addresses a
+          bottleneck and lays the foundation for the next.
+        </p>
+        <p>
+          Together, they form a <strong>playbook</strong> for reliable scaling:
+        </p>
+        <ul>
+          <li>Start simple, validate fast</li>
+          <li>Split workloads & isolate failure domains</li>
+          <li>Scale horizontally (apps, DBs, caches)</li>
+          <li>Secure & govern at the edge</li>
+          <li>Make services stateless & observable</li>
+          <li>Adopt async & partition/shard when truly needed</li>
+        </ul>
+      </div>
+      <div class="legend">
+        Scaling isn’t a one-shot project — it’s a continuous journey.
+      </div>
     </div>
 
     <!-- Slide 11: CoE Talks -->
