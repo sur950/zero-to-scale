@@ -69,11 +69,17 @@
         line-height: 1.6;
         text-align: left;
       }
+      .diagram {
+        margin-bottom: 0.8rem;
+      }
       .diagram img {
-        width: 100%;
+        max-height: 40vh;
+        max-width: 100%;
+        width: auto;
         height: auto;
-        border-radius: 12px;
-        border: 1px dashed #d1d5db;
+        display: block;
+        margin: 0.5rem auto;
+        object-fit: contain;
         background: #f9fafb;
       }
       .legend {
@@ -160,6 +166,46 @@
         justify-content: center;
         gap: 2rem;
         margin-top: 2rem;
+      }
+
+      /* Two-column layout: content (left) + diagram (right) */
+      .two-col-diagram-right {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .two-col-diagram-right .content {
+        flex: 1 1 55%;
+        min-width: 300px;
+        max-width: 60ch;
+      }
+      .two-col-diagram-right .diagram {
+        flex: 0 0 44%;
+        max-width: 44%;
+        margin: 0;
+      }
+      /* Slightly larger image for these two-column slides */
+      .two-col-diagram-right .diagram img {
+        max-height: 48vh;
+        width: 100%;
+        object-fit: contain;
+        display: block;
+        margin: 0;
+      }
+
+      /* Stack on smaller screens */
+      @media (max-width: 900px) {
+        .two-col-diagram-right {
+          flex-direction: column;
+        }
+        .two-col-diagram-right .diagram {
+          max-width: 100%;
+          flex: 0 0 auto;
+        }
+        .two-col-diagram-right .diagram img {
+          max-height: 36vh;
+        }
       }
     </style>
   </head>
@@ -316,101 +362,62 @@
     <!-- Slide 5: Monitoring, Observability, Traceability, Logs -->
     <div class="slide" id="observability">
       <h2>Monitoring, Observability, Traceability, Logs</h2>
-      <p class="subtitle">You can’t scale what you can’t see</p>
-
-      <div class="diagram" style="margin: 1.5rem auto; max-width: 900px">
-        <img
-          src="./assets/monitoring.png"
-          alt="Monitoring and Observability Diagram"
-        />
+      <div class="two-col-diagram-right">
+        <div class="content content-max-900">
+          <h3 style="text-align: left; margin-bottom: 1rem">🧩 The Three Layers of Observability</h3>
+          <ul style="line-height: 1.7">
+            <li>
+              <strong style="color: #1e3a8a">Application & Services Layer</strong>
+              — Every service emits three types of signals: <em>Metrics</em> (how it feels), <em>Logs</em> (what it says), and <em>Traces</em> (where requests go).
+            </li>
+            <li>
+              <strong style="color: #166534">Telemetry & Data Collection</strong>
+              — Prometheus collects metrics, Promtail → Loki handle logs, and Jaeger/Tempo trace requests.
+            </li>
+            <li>
+              <strong style="color: #92400e">Visualization & Correlation</strong>
+              — Grafana unifies it all into dashboards, alert rules, and real-time insights.
+            </li>
+          </ul>
+          <h3 style="margin-top: 5rem">📊 What to Look For at Each Layer</h3>
+          <table style="width:100%; border-collapse: collapse; font-size:0.95rem">
+            <thead style="background:#f9fafb">
+              <tr>
+                <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb">Layer</th>
+                <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb">What You Check</th>
+                <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb">🟦 Application</td>
+                <td style="padding:0.6rem">Is my app healthy and fast?</td>
+                <td style="padding:0.6rem">RPS ↑ 120 | Latency 210 ms | Errors 0.3 %</td>
+              </tr>
+              <tr>
+                <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb">🟩 Telemetry</td>
+                <td style="padding:0.6rem">Is data being collected and stored?</td>
+                <td style="padding:0.6rem">Prometheus scrape ✔️ | Logs ≈ 2k/s</td>
+              </tr>
+              <tr>
+                <td style="padding:0.6rem">🟨 Visualization</td>
+                <td style="padding:0.6rem">Can I see and react quickly?</td>
+                <td style="padding:0.6rem">Grafana load 1s | Alert → Slack &lt;5s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram">
+          <img style="max-height: 64vh;" src="./assets/monitoring.png" alt="Monitoring and Observability Diagram" />
+        </div>
       </div>
-
-      <div
-        class="content"
-        style="max-width: 900px; margin: 0 auto; text-align: left"
-      >
-        <h3 style="text-align: center; margin-bottom: 1rem">
-          🧩 The Three Layers of Observability
-        </h3>
-
-        <ul style="line-height: 1.7">
-          <li>
-            <strong style="color: #1e3a8a">Application & Services Layer</strong>
-            — Every service emits three types of signals: <em>Metrics</em> (how
-            it feels), <em>Logs</em> (what it says), and <em>Traces</em> (where
-            requests go).
-          </li>
-          <li>
-            <strong style="color: #166534">Telemetry & Data Collection</strong>
-            — These signals flow through specialized tools:
-            <em>Prometheus</em> collects metrics,
-            <em>Promtail → Loki</em> handle logs, and
-            <em>Jaeger / Tempo</em> trace requests.
-          </li>
-          <li>
-            <strong style="color: #92400e">Visualization & Correlation</strong>
-            — <em>Grafana</em> unifies it all into dashboards, alert rules, and
-            real-time insights.
-          </li>
-        </ul>
-
-        <h3 style="text-align: center; margin-top: 2rem">
-          📊 What to Look For at Each Layer
-        </h3>
-        <table
-          style="width: 100%; border-collapse: collapse; font-size: 0.95rem"
-        >
-          <thead style="background: #f9fafb">
-            <tr>
-              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
-                Layer
-              </th>
-              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
-                What You Check
-              </th>
-              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
-                Example
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
-                🟦 Application
-              </td>
-              <td style="padding: 0.6rem">Is my app healthy and fast?</td>
-              <td style="padding: 0.6rem">
-                Requests per second ↑ 120 | Latency 210 ms | Errors 0.3 %
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
-                🟩 Telemetry
-              </td>
-              <td style="padding: 0.6rem">
-                Is data being collected and stored properly?
-              </td>
-              <td style="padding: 0.6rem">
-                Prometheus scrape ✔️ | Logs ≈ 2 k / s | Traces ≈ 3 k / day
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 0.6rem">🟨 Visualization</td>
-              <td style="padding: 0.6rem">Can I see and react quickly?</td>
-              <td style="padding: 0.6rem">
-                Grafana dashboard loads 1 s | Alert to Slack &lt; 5 s
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="legend" style="margin-top: 1rem">You can’t scale what you can’t see — metrics, logs, traces.</div>
     </div>
 
     <!-- Slide 5B: Reading Observability Metrics -->
     <div class="slide" id="observability-metrics">
       <h2>Reading Observability Metrics</h2>
       <p class="subtitle">How to understand what dashboards are telling you</p>
-
       <div class="content" style="max-width: 900px; margin: 0 auto">
         <table
           style="width: 100%; border-collapse: collapse; font-size: 0.95rem"
@@ -481,7 +488,6 @@
           </tbody>
         </table>
       </div>
-
       <div class="legend" style="margin-top: 1rem">
         Read dashboards like a story: <strong>Throughput</strong> shows load,
         <strong>Latency</strong> shows speed, <strong>Errors</strong> show pain.
@@ -491,93 +497,33 @@
     <!-- Slide 6: Security & Versioning -->
     <div class="slide" id="security-versioning">
       <h2>Security & Versioning</h2>
-      <p class="subtitle">
-        Protect what you build · Evolve it without breaking users
-      </p>
-
-      <div class="diagram" style="margin: 1.5rem auto; max-width: 900px">
-        <img
-          src="./assets/security-versioning.png"
-          alt="Security and Versioning Overview"
-        />
+      <p class="subtitle">Protect what you build · Evolve it without breaking users</p>
+      <div class="two-col-diagram-right">
+        <div class="content content-max-900">
+          <h3 style="margin-bottom:0.6rem; text-align:left">🛡️ Security Essentials (NestJS / Node Apps)</h3>
+          <ul style="line-height:1.7; font-size: 0.9rem">
+            <li><strong>Secure HTTP Headers</strong> — use <code>helmet()</code> to enable CSP, X-Frame-Options, HSTS, and XSS protection.</li>
+            <li><strong>Input Validation</strong> — enforce strict DTO validation with <code>class-validator</code> & sanitize inputs via <code>ValidationPipe</code> .</li>
+            <li><strong>Rate Limiting</strong> — protect endpoints using <code>@nestjs/throttler</code> or Nginx limits (e.g., 100 req/min).</li>
+            <li><strong>Secrets & API Keys</strong> — store securely in <code>.env</code> or Vault; never hardcode or commit credentials.</li>
+            <li><strong>Logging & Auditing</strong> — log API access, failures, and auth events to centralized systems like Loki.</li>
+            <li><strong>Dependency Hygiene</strong> — run <code>npm audit</code> & automate patching of vulnerable dependencies.</li>
+          </ul>
+          <h3 style="margin-top:1.2rem; text-align:left">📦 Versioning Overview</h3>
+          <ul style="line-height:1.7; font-size: 0.9rem">
+            <li><strong>Semantic Versioning</strong> — follow <code>MAJOR.MINOR.PATCH</code> (e.g., 2.3.1). Breaking changes → major bump.</li>
+            <li><strong>API Versioning</strong> — manage multiple API generations using URI (<code>/v1/users</code>) or header (<code>Accept: v2</code>).</li>
+            <li><strong>Deprecation Policy</strong> — return <code>Warning</code> headers; set sunset timelines for old versions.</li>
+            <li><strong>Config & Schema Versioning</strong> — version your <code>config.{env}.ts</code> & env schemas per release.</li>
+            <li><strong>DB Migrations</strong> — version schema using Prisma/TypeORM migrations per release tag.</li>
+            <li><strong>Release Changelog</strong> — document every version’s API & config changes clearly.</li>
+          </ul>
+        </div>
+        <div class="diagram">
+          <img style="max-height: 64vh" src="./assets/security-versioning.png" alt="Security and Versioning Overview" />
+        </div>
       </div>
-
-      <div class="content" style="max-width: 900px; margin: 0 auto">
-        <h3 style="text-align: center; margin-bottom: 1rem">
-          🛡️ Security Essentials (NestJS / Node Apps)
-        </h3>
-
-        <ul style="line-height: 1.7">
-          <li>
-            <strong>🔒 Secure HTTP Headers</strong> — use
-            <code>helmet()</code> to enable CSP, X-Frame-Options, HSTS, and XSS
-            protection.
-          </li>
-          <li>
-            <strong>🧹 Input Validation</strong> — enforce strict DTO validation
-            with <code>class-validator</code> & sanitize inputs via
-            <code>ValidationPipe</code>.
-          </li>
-          <li>
-            <strong>🚦 Rate Limiting</strong> — protect endpoints using
-            <code>@nestjs/throttler</code> or Nginx limits (e.g., 100 req/min).
-          </li>
-          <li>
-            <strong>🔑 Secrets & API Keys</strong> — store securely in
-            <code>.env</code> or Vault; never hardcode or commit credentials.
-          </li>
-          <li>
-            <strong>🌐 CORS & CSRF</strong> — explicitly whitelist origins; use
-            CSRF tokens for web clients with sessions.
-          </li>
-          <li>
-            <strong>📜 Logging & Auditing</strong> — log API access, failures,
-            and auth events to centralized systems like Loki.
-          </li>
-          <li>
-            <strong>⚙️ Dependency Hygiene</strong> — run
-            <code>npm audit</code> & automate patching of vulnerable
-            dependencies.
-          </li>
-        </ul>
-
-        <h3 style="text-align: center; margin-top: 2rem; margin-bottom: 1rem">
-          📦 Versioning Overview
-        </h3>
-        <ul style="line-height: 1.7">
-          <li>
-            <strong>📖 Semantic Versioning</strong> — follow
-            <code>MAJOR.MINOR.PATCH</code> (e.g., 2.3.1). Breaking changes →
-            major bump.
-          </li>
-          <li>
-            <strong>🌉 API Versioning</strong> — manage multiple API generations
-            using URI (<code>/v1/users</code>) or header (<code>Accept: v2</code
-            >).
-          </li>
-          <li>
-            <strong>⚠️ Deprecation Policy</strong> — return
-            <code>Warning</code> headers; set sunset timelines for old versions.
-          </li>
-          <li>
-            <strong>🧩 Config & Schema Versioning</strong> — version your
-            <code>config.{env}.ts</code> & env schemas per release.
-          </li>
-          <li>
-            <strong>🗄️ DB Migrations</strong> — version schema using Prisma /
-            TypeORM migrations per release tag.
-          </li>
-          <li>
-            <strong>🧾 Release Changelog</strong> — document every version’s API
-            & config changes clearly.
-          </li>
-        </ul>
-      </div>
-
-      <div class="legend" style="margin-top: 1rem">
-        Security prevents damage · Versioning prevents chaos · Both enable safe
-        evolution
-      </div>
+      <div class="legend" style="margin-top:1rem">Security prevents damage · Versioning prevents chaos.</div>
     </div>
 
     <!-- Slide 6B: API Versioning Strategy -->
@@ -587,38 +533,98 @@
         Evolve your APIs safely · Support old clients gracefully
       </p>
 
-      <!-- Code Demo Block -->
-      <div
-        style="
-          background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-          border: 1px solid #e2e8f0;
-          border-radius: 10px;
-          padding: 1rem;
-          max-width: 900px;
-          margin: 1.5rem auto;
-        "
-      >
-        <h3
-          style="
-            text-align: center;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            color: #334155;
-          "
-        >
-          💡 NestJS Example: Multi-version Controllers
-        </h3>
-        <pre
-          style="
-            background: #f9fafb;
-            padding: 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            overflow-x: auto;
-            border: 1px solid #e2e8f0;
-            color: #1e293b;
-          "
-        >
+      <div class="two-col-diagram-right">
+        <div class="content content-max-900">
+          <h3 style="text-align: center; margin-top: 1.5rem">
+            🧩 Versioning Strategy Checklist
+          </h3>
+          <ul style="line-height: 1.7; font-size: 1rem">
+            <li>
+              <strong>🧮 Semantic Versioning</strong> — maintain
+              <code>MAJOR.MINOR.PATCH</code> (e.g., 2.1.0 → 2.2.0).
+            </li>
+            <li>
+              <strong>🛣️ API Versioning</strong> — expose both
+              <code>/v1</code> and <code>/v2</code> routes; migrate clients
+              gradually.
+            </li>
+            <li>
+              <strong>📢 Deprecation Policy</strong> — send
+              <code>Warning</code> headers (“v1 to be removed by Jan 2026”).
+            </li>
+            <li>
+              <strong>📘 Swagger per Version</strong> — maintain
+              <code>/docs/v1</code> & <code>/docs/v2</code> in Swagger UI.
+            </li>
+            <li>
+              <strong>🧪 Version-specific Tests</strong> — regression suite
+              ensures backward compatibility.
+            </li>
+            <li>
+              <strong>🕰️ Graceful Sunset</strong> — support 2 active API versions
+              before full retirement.
+            </li>
+            <li>
+              <strong>🔄 Backward Compatibility</strong> — deprecate before
+              delete; avoid breaking field removals.
+            </li>
+            <li>
+              <strong>🗃️ Schema & Contract Sync</strong> — align DB migrations and
+              OpenAPI contracts per version.
+            </li>
+          </ul>
+
+          <!-- Additional Real-World Strategies -->
+          <h3 style="text-align: center; margin-top: 1.5rem">
+            ⚙️ Additional Versioning Strategies
+          </h3>
+          <ul style="line-height: 1.7">
+            <li>
+              <strong>🧾 Query Param Versioning</strong> —
+              <code>/users?version=2</code> (simple but less RESTful; used by
+              legacy APIs).
+            </li>
+            <li>
+              <strong>📦 Media-Type Versioning</strong> — via header:
+              <code>Accept: application/vnd.api+json;version=2</code> (used by
+              GitHub, Stripe).
+            </li>
+          </ul>
+        </div>
+
+        <div class="diagram">
+          <!-- Code Demo Block (moved from top) - exact content preserved -->
+          <div
+            style="
+              background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+              border: 1px solid #e2e8f0;
+              border-radius: 10px;
+              padding: 1rem;
+              max-width: 900px;
+              margin: 1.5rem auto;
+            "
+          >
+            <h3
+              style="
+                text-align: center;
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+                color: #334155;
+              "
+            >
+              💡 NestJS Example: Multi-version Controllers
+            </h3>
+            <pre
+              style="
+                background: #f9fafb;
+                padding: 1rem;
+                border-radius: 8px;
+                font-size: 0.9rem;
+                overflow-x: auto;
+                border: 1px solid #e2e8f0;
+                color: #1e293b;
+              "
+            >
 // main.ts
 import { VersioningType } from '@nestjs/common';
 
@@ -640,79 +646,21 @@ export class UsersV2Controller {
     return [{ id: 1, fullName: 'Alice Johnson', isActive: true }];
   }
 }
-    </pre
-        >
-        <p
-          style="
-            font-size: 0.85rem;
-            color: #475569;
-            margin-top: 0.5rem;
-            text-align: center;
-          "
-        >
-          Supports both URI (<code>/v2/users</code>) and header-based (<code
-            >Accept-Version: 2</code
-          >) versioning.
-        </p>
-      </div>
-
-      <!-- Strategy Checklist -->
-      <div class="content" style="max-width: 900px; margin: 0 auto">
-        <h3 style="text-align: center; margin-top: 1.5rem">
-          🧩 Versioning Strategy Checklist
-        </h3>
-        <ul style="line-height: 1.7">
-          <li>
-            <strong>🧮 Semantic Versioning</strong> — maintain
-            <code>MAJOR.MINOR.PATCH</code> (e.g., 2.1.0 → 2.2.0).
-          </li>
-          <li>
-            <strong>🛣️ API Versioning</strong> — expose both
-            <code>/v1</code> and <code>/v2</code> routes; migrate clients
-            gradually.
-          </li>
-          <li>
-            <strong>📢 Deprecation Policy</strong> — send
-            <code>Warning</code> headers (“v1 to be removed by Jan 2026”).
-          </li>
-          <li>
-            <strong>📘 Swagger per Version</strong> — maintain
-            <code>/docs/v1</code> & <code>/docs/v2</code> in Swagger UI.
-          </li>
-          <li>
-            <strong>🧪 Version-specific Tests</strong> — regression suite
-            ensures backward compatibility.
-          </li>
-          <li>
-            <strong>🕰️ Graceful Sunset</strong> — support 2 active API versions
-            before full retirement.
-          </li>
-          <li>
-            <strong>🔄 Backward Compatibility</strong> — deprecate before
-            delete; avoid breaking field removals.
-          </li>
-          <li>
-            <strong>🗃️ Schema & Contract Sync</strong> — align DB migrations and
-            OpenAPI contracts per version.
-          </li>
-        </ul>
-
-        <!-- Additional Real-World Strategies -->
-        <h3 style="text-align: center; margin-top: 1.5rem">
-          ⚙️ Additional Versioning Strategies
-        </h3>
-        <ul style="line-height: 1.7">
-          <li>
-            <strong>🧾 Query Param Versioning</strong> —
-            <code>/users?version=2</code> (simple but less RESTful; used by
-            legacy APIs).
-          </li>
-          <li>
-            <strong>📦 Media-Type Versioning</strong> — via header:
-            <code>Accept: application/vnd.api+json;version=2</code> (used by
-            GitHub, Stripe).
-          </li>
-        </ul>
+            </pre>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: #475569;
+                margin-top: 0.5rem;
+                text-align: center;
+              "
+            >
+              Supports both URI (<code>/v2/users</code>) and header-based (<code
+                >Accept-Version: 2</code
+              >) versioning.
+            </p>
+          </div>
+        </div>
       </div>
 
       <div class="legend" style="margin-top: 1rem">
@@ -721,7 +669,106 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 7: Scaling the Application Layer -->
+    <!-- Slide 7: CoE Talks -->
+    <div class="slide" id="coe-talks">
+      <h2>CoE NestJS Talks</h2>
+      <div class="content content-centered">
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+        <div style="flex: 1; min-width: 300px;">
+          <ul style="text-align: left; line-height: 1.8; font-size: 1rem;">
+            <li><strong>Boilerplates</strong></li>
+            <li><strong>Project Clone</strong></li>
+            <li><strong>main.ts, worker.main.ts</strong>
+              <ul>
+                <li>CORS</li>
+                <li>Request size limiting</li>
+                <li>Security headers</li>
+                <li>Versioning</li>
+                <li>Default route handling</li>
+                <li>Route not found handling</li>
+                <li>Swagger documentation</li>
+                <li>Global pipes, interceptors, filters</li>
+                <li>Custom logger configuration</li>
+              </ul>
+            </li>
+            <li><strong>app.module.ts, worker.module.ts</strong>
+              <ul>
+                <li>Registering Modules, APIs, and Services</li>
+                <li>Middlewares based on route slug/regex</li>
+              </ul>
+            </li>
+            <li><strong>API folder</strong>
+              <ul>
+                <li>Modules with controllers</li>
+                <li>Structure: .module.ts, .service.ts, .controller.ts, dto/, utils/</li>
+              </ul>
+            </li>
+            <li><strong>Services folder</strong>
+              <ul>
+                <li>Shared 3rd party common services for both worker and main app</li>
+              </ul>
+            </li>
+            <li><strong>Background</strong>
+              <ul>
+                <li>Worker module (bullmq, bull board UI)</li>
+                <li>Registering queues, adding jobs, processing queues</li>
+                <li>Dead Letter Queue (DLQ)</li>
+                <li>Sample structure: queue/ -> {queue name} -> .ui.module.ts, .module.ts, .events.ts, .processor.ts, .service.ts</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+          <ul style="text-align: left; line-height: 1.8; font-size: 1rem;">
+            <li><strong>Config</strong>
+              <ul>
+                <li>App configuration/env module</li>
+              </ul>
+            </li>
+            <li><strong>DB</strong>
+              <ul>
+                <li>SQL Migration-first approach</li>
+                <li>Database-related code: .db.service.ts, .db.repository.ts</li>
+                <li>Prisma ORM</li>
+              </ul>
+            </li>
+            <li><strong>Interceptors</strong></li>
+            <li><strong>Logger</strong></li>
+            <li><strong>Middlewares</strong></li>
+            <li><strong>OTEL</strong>
+              <ul>
+                <li>OpenTelemetry + Jaeger-based traceability</li>
+              </ul>
+            </li>
+            <li><strong>Redis</strong>
+              <ul>
+                <li>For cache and queues</li>
+              </ul>
+            </li>
+            <li><strong>artillery</strong>
+              <ul>
+                <li>For load testing</li>
+              </ul>
+            </li>
+            <li><strong>tests</strong>
+              <ul>
+                <li>Playwright unit, functional, and e2e tests</li>
+              </ul>
+            </li>
+            <li><strong>docker-compose.yml</strong>
+              <ul>
+                <li>For local development</li>
+              </ul>
+            </li>
+            <li><strong>Cursor Rules</strong></li>
+            <li><strong>Documentation</strong></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Scaling the Application Layer -->
     <div class="slide" id="scaling-app-layer">
       <h2>Scaling the Application Layer</h2>
       <p class="subtitle">Why we scale web/app servers before the database</p>
@@ -776,7 +823,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 8: Making Applications Stateless -->
+    <!-- Slide 9: Making Applications Stateless -->
     <div class="slide" id="making-app-stateless">
       <h2>Making Applications Stateless</h2>
       <p class="subtitle">Scaling freely by moving state out of the web tier</p>
@@ -787,25 +834,23 @@ export class UsersV2Controller {
         />
       </div>
       <div class="content">
-        <p>
+        <p style="font-size: 1rem;">
           <strong>Problem:</strong> Stateful apps tie sessions or user data to a
           specific server → load balancers can break sessions (user logs in on
           App A, next request goes to App B → looks logged out).
         </p>
-
-        <p>
+        <p style="font-size: 1rem;">
           <strong>Solution:</strong> Externalize state. Store sessions in a
           shared <strong>Redis cluster</strong>, <strong>database</strong>, or
           use <strong>stateless JWTs</strong>. This makes servers
           interchangeable.
         </p>
-
         <div
           style="display: flex; gap: 3rem; margin-top: 1.5rem; flex-wrap: wrap"
         >
           <div style="flex: 1; min-width: 300px">
             <p><strong>Benefits</strong></p>
-            <ul>
+            <ul style="font-size: 1rem;">
               <li>⚡ Any request can hit any server → better LB efficiency</li>
               <li>⚡ Auto-scaling works seamlessly</li>
               <li>⚡ Sessions survive server restarts</li>
@@ -814,7 +859,7 @@ export class UsersV2Controller {
           </div>
           <div style="flex: 1; min-width: 300px">
             <p><strong>Challenges</strong></p>
-            <ul>
+            <ul style="font-size: 1rem;">
               <li>Extra dependency on external state store</li>
               <li>Network overhead for every session read/write</li>
               <li>APIs must be idempotent & fault-tolerant</li>
@@ -829,7 +874,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 9: Adding a Caching Layer -->
+    <!-- Slide 10: Adding a Caching Layer -->
     <div class="slide" id="adding-caching-layer">
       <h2>Adding a Caching Layer</h2>
       <p class="subtitle">Accelerating reads and shielding the database</p>
@@ -880,7 +925,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 10: Scaling the Database: Replication -->
+    <!-- Slide 11: Scaling the Database: Replication -->
     <div class="slide" id="scaling-database-replication">
       <h2>Scaling the Database: Replication</h2>
       <p class="subtitle">
@@ -892,7 +937,7 @@ export class UsersV2Controller {
           alt="Scaling Database with Replication Diagram"
         />
       </div>
-      <div class="content" style="max-width: 1000px; margin: 0 auto">
+      <div class="content">
         <p>
           Multiple app servers remove compute bottlenecks, but a
           <strong>single primary DB</strong> can still limit throughput. The
@@ -941,7 +986,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 11: API Gateway + Edge Security -->
+    <!-- Slide 12: API Gateway + Edge Security -->
     <div class="slide" id="api-gateway-edge-security">
       <h2>API Gateway + Edge Security</h2>
       <p class="subtitle">
@@ -954,7 +999,7 @@ export class UsersV2Controller {
         />
       </div>
       <div class="content">
-        <p>
+        <p style="font-size: 1rem;">
           The <strong>API Gateway</strong> is the
           <em>first line of defense</em> and
           <em>centralized control plane</em> for API traffic. It sits
@@ -967,7 +1012,7 @@ export class UsersV2Controller {
         >
           <div style="flex: 1; min-width: 300px">
             <p><strong>Benefits</strong></p>
-            <ul>
+            <ul style="font-size: 1rem;">
               <li>🔑 Centralized authentication & authorization (OAuth/JWT)</li>
               <li>🚦 Rate limiting & quotas enforced at the edge</li>
               <li>🛡️ WAF / DDoS protection before hitting apps</li>
@@ -977,7 +1022,7 @@ export class UsersV2Controller {
           </div>
           <div style="flex: 1; min-width: 300px">
             <p><strong>Challenges</strong></p>
-            <ul>
+            <ul style="font-size: 1rem;">
               <li>Gateway is critical → must be highly available</li>
               <li>Misconfigured policies can block legit traffic</li>
               <li>Rolling out new rules requires careful testing</li>
@@ -985,7 +1030,7 @@ export class UsersV2Controller {
           </div>
         </div>
 
-        <p style="margin-top: 1rem">
+        <p style="margin-top: 1rem; font-size: 1rem;">
           <strong>Why after LB?</strong><br />
           Load Balancer ensures <em>scalability & availability</em>. At larger
           scale, you also need <em>security & governance</em>. An API Gateway
@@ -1000,7 +1045,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 12: The Big Picture -->
+    <!-- Slide 13: The Big Picture -->
     <div class="slide" id="big-picture">
       <h2>The Big Picture</h2>
       <p class="subtitle">
@@ -1031,102 +1076,6 @@ export class UsersV2Controller {
       </div>
       <div class="legend">
         Scaling isn’t a one-shot project — it’s a continuous journey.
-      </div>
-    </div>
-
-    <!-- Slide 13: CoE Talks -->
-    <div class="slide" id="coe-talks">
-      <h2>CoE NestJS Talks</h2>
-      <div class="content content-centered">
-      <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
-        <div style="flex: 1; min-width: 300px;">
-          <ul style="text-align: left; line-height: 1.8;">
-            <li><strong>Boilerplates</strong></li>
-            <li><strong>Project Clone</strong></li>
-            <li><strong>main.ts, worker.main.ts</strong>
-              <ul>
-                <li>CORS</li>
-                <li>Request size limiting</li>
-                <li>Security headers</li>
-                <li>Versioning</li>
-                <li>Default route handling</li>
-                <li>Route not found handling</li>
-                <li>Swagger documentation</li>
-                <li>Global pipes, interceptors, filters</li>
-                <li>Custom logger configuration</li>
-              </ul>
-            </li>
-            <li><strong>app.module.ts, worker.module.ts</strong>
-              <ul>
-                <li>Registering Modules, APIs, and Services</li>
-                <li>Middlewares based on route slug/regex</li>
-              </ul>
-            </li>
-            <li><strong>API folder</strong>
-              <ul>
-                <li>Modules with controllers</li>
-                <li>Structure: .module.ts, .service.ts, .controller.ts, dto/, utils/</li>
-              </ul>
-            </li>
-            <li><strong>Services folder</strong>
-              <ul>
-                <li>Shared 3rd party common services for both worker and main app</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-        <div style="flex: 1; min-width: 300px;">
-          <ul style="text-align: left; line-height: 1.8;">
-            <li><strong>Background</strong>
-              <ul>
-                <li>Worker module (bullmq, bull board UI)</li>
-                <li>Registering queues, adding jobs, processing queues</li>
-                <li>Dead Letter Queue (DLQ)</li>
-                <li>Sample structure: queue/ -> {queue name} -> .ui.module.ts, .module.ts, .events.ts, .processor.ts, .service.ts</li>
-              </ul>
-            </li>
-            <li><strong>config</strong>
-              <ul>
-                <li>App configuration/env module</li>
-              </ul>
-            </li>
-            <li><strong>DB</strong>
-              <ul>
-                <li>Database-related code: .db.service.ts, .db.repository.ts</li>
-                <li>Prisma ORM</li>
-              </ul>
-            </li>
-            <li><strong>Interceptors</strong></li>
-            <li><strong>Logger</strong></li>
-            <li><strong>Middlewares</strong></li>
-            <li><strong>OTEL</strong>
-              <ul>
-                <li>OpenTelemetry + Jaeger-based traceability</li>
-              </ul>
-            </li>
-            <li><strong>Redis</strong>
-              <ul>
-                <li>For cache and queues</li>
-              </ul>
-            </li>
-            <li><strong>artillery</strong>
-              <ul>
-                <li>For load testing</li>
-              </ul>
-            </li>
-            <li><strong>tests</strong>
-              <ul>
-                <li>Playwright unit, functional, and e2e tests</li>
-              </ul>
-            </li>
-            <li><strong>docker-compose.yml</strong>
-              <ul>
-                <li>For local development</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
       </div>
     </div>
 
@@ -1427,7 +1376,7 @@ export class UsersV2Controller {
         Practical exposure to CI/CD workflows, job creation, and pipeline execution with Jenkins.
       </div>
       <div style="margin-top:0.5rem; height: 80rem; display: flex; justify-content: center; align-items: center;">
-        <img src="./assets/jenkins-dashboard.png" alt="Jenkins Dashboard" class="img-card" style="max-width:60%;" />
+        <img src="./assets/jenkins-dashboard.png" alt="Jenkins Dashboard" class="img-card" style="max-width:60%" />
       </div>
       <div class="legend">
         Net effect: Understand and apply Jenkins pipelines for automated build, test, and deployment workflows.
@@ -1510,15 +1459,15 @@ export class UsersV2Controller {
     </div>
 
     <!-- Slide 28: Whom to Reach for What -->
-    <div class="slide" id="whom-to-reach">
+    <!-- <div class="slide" id="whom-to-reach">
       <h2>Whom to Reach for What?</h2>
       <div class="content content-centered" style="display: flex; align-items: center; justify-content: center; height: 100vh;">
         <p>Coming Soon: Escalation paths & points of contact</p>
       </div>
-    </div>
+    </div> -->
 
     <!-- Slide 29: Exercise -->
-    <div class="slide" id="nest-exercise">
+    <!-- <div class="slide" id="nest-exercise">
       <h2>NestJS Exercise</h2>
       <div class="content content-centered">
         <ul style="text-align: left;"">
@@ -1532,11 +1481,11 @@ export class UsersV2Controller {
       <div class="legend">
         Set the GitLab repository permissions to <strong>internal</strong> and share the repository link in the designated channel.
       </div>
-    </div>
+    </div> -->
 
     <!-- Slide 30: Thanks -->
     <div class="slide" id="thanks">
-      <div class="slide" id="thanks" style="display: flex; align-items: center; justify-content: center; height: 100vh; animation: fadeIn 1.5s ease;">
+      <div style="display: flex; align-items: center; justify-content: center; height: 100vh; animation: fadeIn 1.5s ease;">
         <h2 style="font-family: 'Pacifico', cursive; font-size: 3rem; color: #2563eb; text-align: center;">
         Thank You!
         <br />
@@ -1546,44 +1495,85 @@ export class UsersV2Controller {
     </div>
 
     <script>
-      const slides = document.querySelectorAll(".slide");
-      let currentSlide = 0;
+  const slides = document.querySelectorAll(".slide");
+  let currentSlide = 0;
 
-      function showSlide(index) {
-        if (index < 0 || index >= slides.length) return;
-        slides[currentSlide].classList.remove("active");
-        currentSlide = index;
-        slides[currentSlide].classList.add("active");
-        const slideId = slides[currentSlide].id;
-        history.replaceState(null, "", `?id=${slideId}`);
+  function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides[currentSlide].classList.remove("active");
+    currentSlide = index;
+    slides[currentSlide].classList.add("active");
+    const slideId = slides[currentSlide].id;
+    history.replaceState(null, "", `?id=${slideId}`);
+  }
+
+  function getSlideIndexById(id) {
+    return Array.from(slides).findIndex((slide) => slide.id === id);
+  }
+
+  function initializeSlide() {
+    const params = new URLSearchParams(window.location.search);
+    const slideId = params.get("id");
+    if (slideId) {
+      const slideIndex = getSlideIndexById(slideId);
+      if (slideIndex !== -1) {
+        showSlide(slideIndex);
+        return;
       }
+    }
+    showSlide(0);
+  }
 
-      function getSlideIndexById(id) {
-        return Array.from(slides).findIndex((slide) => slide.id === id);
+  // Keyboard handler: left/right navigate slides; up/down scroll within slide when possible
+  document.addEventListener("keydown", (e) => {
+    const activeSlide = slides[currentSlide];
+    const isScrollable = activeSlide.scrollHeight > activeSlide.clientHeight;
+
+    if (e.key === "ArrowRight" && currentSlide < slides.length - 1) {
+      showSlide(currentSlide + 1);
+      return;
+    }
+
+
+
+    if (e.key === "ArrowLeft" && currentSlide > 0) {
+      showSlide(currentSlide - 1);
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      if (isScrollable) {
+        e.preventDefault();
+        const viewport = Math.round(activeSlide.clientHeight * 0.45);
+        const maxScrollTop = activeSlide.scrollHeight - activeSlide.clientHeight;
+        const target = Math.min(activeSlide.scrollTop + viewport, maxScrollTop);
+        activeSlide.scrollTo({ top: target, behavior: "smooth" });
+        return;
       }
-
-      function initializeSlide() {
-        const params = new URLSearchParams(window.location.search);
-        const slideId = params.get("id");
-        if (slideId) {
-          const slideIndex = getSlideIndexById(slideId);
-          if (slideIndex !== -1) {
-            showSlide(slideIndex);
-            return;
-          }
-        }
-        showSlide(0);
+      // fallback: move to next slide if not scrollable
+      if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
       }
+      return;
+    }
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" && currentSlide < slides.length - 1) {
-          showSlide(currentSlide + 1);
-        } else if (e.key === "ArrowLeft" && currentSlide > 0) {
-          showSlide(currentSlide - 1);
-        }
-      });
+    if (e.key === "ArrowUp") {
+      if (isScrollable) {
+        e.preventDefault();
+        const viewport = Math.round(activeSlide.clientHeight * 0.45);
+        const target = Math.max(activeSlide.scrollTop - viewport, 0);
+        activeSlide.scrollTo({ top: target, behavior: "smooth" });
+        return;
+      }
+      // fallback: move to previous slide if not scrollable
+      if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+      }
+      return;
+    }
+  });
 
-      initializeSlide();
-    </script>
+  initializeSlide();
+</script>
   </body>
 </html>
