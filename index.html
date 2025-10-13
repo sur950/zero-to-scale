@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>From Zero to Scale - Finalized</title>
+    <title>From Zero to Scale</title>
     <style>
       body {
         margin: 0;
@@ -40,7 +40,8 @@
           transform: translateY(0);
         }
       }
-      h1, h2 {
+      h1,
+      h2 {
         margin: 0 0 1rem 0;
         text-align: center;
         line-height: 1.2;
@@ -81,6 +82,85 @@
         font-size: clamp(0.9rem, 1.5vw, 1.1rem);
         color: #374151;
       }
+      .content-centered {
+        text-align: center;
+      }
+      .content-max-900 {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: left;
+      }
+      .diagram-max-900 {
+        margin: 1.5rem auto;
+        max-width: 900px;
+        text-align: center;
+      }
+      .grid-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .flex-gap-wrap {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .col-left {
+        flex: 1;
+        min-width: 350px;
+      }
+      .col-right {
+        flex: 1;
+        min-width: 350px;
+        text-align: center;
+      }
+      .box-gradient {
+        background: linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1rem;
+        max-width: 900px;
+        margin: 1.5rem auto;
+      }
+      .code-demo {
+        background: #f9fafb;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+      }
+      .content-columns {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .diagram-large {
+        max-width: 100%;
+        height: auto;
+      }
+      .img-card {
+        max-width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      }
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 1.5rem;
+        justify-items: center;
+        align-items: center;
+      }
+      .monitoring-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
     </style>
   </head>
   <body>
@@ -93,7 +173,10 @@
       </div>
       <div class="content" style="text-align: center">
         <p>We’ll start small and evolve step by step.</p>
-        <p>Each bottleneck we encounter will teach us <strong>how to scale reliably</strong>.</p>
+        <p>
+          Each bottleneck we encounter will teach us
+          <strong>how to scale reliably</strong>.
+        </p>
       </div>
       <div class="legend">Design for today, prepare for tomorrow.</div>
     </div>
@@ -101,17 +184,31 @@
     <!-- Slide 2: Single Server Setup -->
     <div class="slide" id="single-server-setup">
       <h2>Single Server Setup</h2>
-      <p class="subtitle">The simplest design — fast to launch, but fragile in production</p>
+      <p class="subtitle">
+        The simplest design — fast to launch, but fragile in production
+      </p>
       <div class="diagram">
-        <img src="./assets/single-server.jpg" alt="Single Server Setup Diagram" />
+        <img
+          src="./assets/single-server.jpg"
+          alt="Single Server Setup Diagram"
+        />
       </div>
-      <div class="content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+      <div
+        class="content"
+        style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem"
+      >
         <div>
-          <p>At the beginning, it’s common to run the entire system on a single server:</p>
+          <p>
+            At the beginning, it’s common to run the entire system on a single
+            server:
+          </p>
           <ul>
             <li><strong>Application Logic</strong> → Handles all requests</li>
             <li><strong>Database</strong> → Stores all data on same machine</li>
-            <li><strong>Cache (optional)</strong> → In-memory storage inside server</li>
+            <li>
+              <strong>Cache (optional)</strong> → In-memory storage inside
+              server
+            </li>
           </ul>
         </div>
         <div>
@@ -140,9 +237,12 @@
       <h2>Split App & DB</h2>
       <p class="subtitle">Separate concerns & isolate workloads</p>
       <div class="diagram">
-        <img src="./assets/split-the-app.jpg" alt="Split App and Database Diagram" />
+        <img
+          src="./assets/split-the-app.jpg"
+          alt="Split App and Database Diagram"
+        />
       </div>
-   <div class="content">
+      <div class="content">
         <div style="display: flex; gap: 2.5rem; flex-wrap: wrap">
           <div style="flex: 1; min-width: 320px">
             <p><strong>Why this helps</strong></p>
@@ -199,7 +299,10 @@
       <h2>Background Workers & Messaging Queues</h2>
       <p class="subtitle">Absorb traffic spikes & decouple real-time flows</p>
       <div class="diagram">
-        <img src="./assets/event-driven-bg-queues.jpg" alt="Event Driven Queues Diagram" />
+        <img
+          src="./assets/event-driven-bg-queues.jpg"
+          alt="Event Driven Queues Diagram"
+        />
       </div>
       <div class="content">
         <ul>
@@ -210,172 +313,312 @@
       </div>
     </div>
 
-<!-- Slide 5: Monitoring, Observability, Traceability, Logs -->
-<div class="slide" id="observability">
-  <h2>Monitoring, Observability, Traceability, Logs</h2>
-  <p class="subtitle">You can’t scale what you can’t see</p>
+    <!-- Slide 5: Monitoring, Observability, Traceability, Logs -->
+    <div class="slide" id="observability">
+      <h2>Monitoring, Observability, Traceability, Logs</h2>
+      <p class="subtitle">You can’t scale what you can’t see</p>
 
-  <div class="diagram" style="margin: 1.5rem auto; max-width: 900px;">
-    <img src="./assets/monitoring.png" alt="Monitoring and Observability Diagram" />
-  </div>
+      <div class="diagram" style="margin: 1.5rem auto; max-width: 900px">
+        <img
+          src="./assets/monitoring.png"
+          alt="Monitoring and Observability Diagram"
+        />
+      </div>
 
-  <div class="content" style="max-width: 900px; margin: 0 auto; text-align: left;">
-    <h3 style="text-align:center; margin-bottom:1rem;">🧩 The Three Layers of Observability</h3>
+      <div
+        class="content"
+        style="max-width: 900px; margin: 0 auto; text-align: left"
+      >
+        <h3 style="text-align: center; margin-bottom: 1rem">
+          🧩 The Three Layers of Observability
+        </h3>
 
-    <ul style="line-height:1.7;">
-      <li>
-        <strong style="color:#1e3a8a;">Application & Services Layer</strong> —  
-        Every service emits three types of signals:
-        <em>Metrics</em> (how it feels), <em>Logs</em> (what it says), and <em>Traces</em> (where requests go).
-      </li>
-      <li>
-        <strong style="color:#166534;">Telemetry & Data Collection</strong> —  
-        These signals flow through specialized tools:
-        <em>Prometheus</em> collects metrics, <em>Promtail → Loki</em> handle logs, and <em>Jaeger / Tempo</em> trace requests.
-      </li>
-      <li>
-        <strong style="color:#92400e;">Visualization & Correlation</strong> —  
-        <em>Grafana</em> unifies it all into dashboards, alert rules, and real-time insights.
-      </li>
-    </ul>
+        <ul style="line-height: 1.7">
+          <li>
+            <strong style="color: #1e3a8a">Application & Services Layer</strong>
+            — Every service emits three types of signals: <em>Metrics</em> (how
+            it feels), <em>Logs</em> (what it says), and <em>Traces</em> (where
+            requests go).
+          </li>
+          <li>
+            <strong style="color: #166534">Telemetry & Data Collection</strong>
+            — These signals flow through specialized tools:
+            <em>Prometheus</em> collects metrics,
+            <em>Promtail → Loki</em> handle logs, and
+            <em>Jaeger / Tempo</em> trace requests.
+          </li>
+          <li>
+            <strong style="color: #92400e">Visualization & Correlation</strong>
+            — <em>Grafana</em> unifies it all into dashboards, alert rules, and
+            real-time insights.
+          </li>
+        </ul>
 
-<h3 style="text-align:center; margin-top:2rem;">📊 What to Look For at Each Layer</h3>
-<table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
-  <thead style="background:#f9fafb;">
-    <tr>
-      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">Layer</th>
-      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">What You Check</th>
-      <th style="padding:0.5rem; border-bottom:1px solid #e5e7eb;">Example</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">🟦 Application</td>
-      <td style="padding:0.6rem;">Is my app healthy and fast?</td>
-      <td style="padding:0.6rem;">Requests per second ↑ 120 | Latency 210 ms | Errors 0.3 %</td>
-    </tr>
-    <tr>
-      <td style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">🟩 Telemetry</td>
-      <td style="padding:0.6rem;">Is data being collected and stored properly?</td>
-      <td style="padding:0.6rem;">Prometheus scrape ✔️ | Logs ≈ 2 k / s | Traces ≈ 3 k / day</td>
-    </tr>
-    <tr>
-      <td style="padding:0.6rem;">🟨 Visualization</td>
-      <td style="padding:0.6rem;">Can I see and react quickly?</td>
-      <td style="padding:0.6rem;">Grafana dashboard loads 1 s | Alert to Slack &lt; 5 s</td>
-    </tr>
-  </tbody>
-</table>
+        <h3 style="text-align: center; margin-top: 2rem">
+          📊 What to Look For at Each Layer
+        </h3>
+        <table
+          style="width: 100%; border-collapse: collapse; font-size: 0.95rem"
+        >
+          <thead style="background: #f9fafb">
+            <tr>
+              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
+                Layer
+              </th>
+              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
+                What You Check
+              </th>
+              <th style="padding: 0.5rem; border-bottom: 1px solid #e5e7eb">
+                Example
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
+                🟦 Application
+              </td>
+              <td style="padding: 0.6rem">Is my app healthy and fast?</td>
+              <td style="padding: 0.6rem">
+                Requests per second ↑ 120 | Latency 210 ms | Errors 0.3 %
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
+                🟩 Telemetry
+              </td>
+              <td style="padding: 0.6rem">
+                Is data being collected and stored properly?
+              </td>
+              <td style="padding: 0.6rem">
+                Prometheus scrape ✔️ | Logs ≈ 2 k / s | Traces ≈ 3 k / day
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.6rem">🟨 Visualization</td>
+              <td style="padding: 0.6rem">Can I see and react quickly?</td>
+              <td style="padding: 0.6rem">
+                Grafana dashboard loads 1 s | Alert to Slack &lt; 5 s
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  </div>
-</div>
+    <!-- Slide 5B: Reading Observability Metrics -->
+    <div class="slide" id="observability-metrics">
+      <h2>Reading Observability Metrics</h2>
+      <p class="subtitle">How to understand what dashboards are telling you</p>
 
-<!-- Slide 5B: Reading Observability Metrics -->
-<div class="slide" id="observability-metrics">
-  <h2>Reading Observability Metrics</h2>
-  <p class="subtitle">How to understand what dashboards are telling you</p>
+      <div class="content" style="max-width: 900px; margin: 0 auto">
+        <table
+          style="width: 100%; border-collapse: collapse; font-size: 0.95rem"
+        >
+          <thead style="background: #f9fafb">
+            <tr>
+              <th style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
+                Metric Type
+              </th>
+              <th style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
+                What It Means
+              </th>
+              <th style="padding: 0.6rem; border-bottom: 1px solid #e5e7eb">
+                Example & Reading Tip
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 0.7rem">🚀 Throughput</td>
+              <td style="padding: 0.7rem">
+                How many requests or jobs your system handles per second/minute.
+              </td>
+              <td style="padding: 0.7rem">
+                120 RPS = healthy traffic.<br />Sudden drop → possible upstream
+                outage.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.7rem">⚙️ Latency (p95/p99)</td>
+              <td style="padding: 0.7rem">
+                How long it takes to respond to users. 95% of requests are
+                faster than this.
+              </td>
+              <td style="padding: 0.7rem">
+                p95 = 210 ms → fine.<br />If p95 > 400 ms → service under load.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.7rem">❌ Error Rate</td>
+              <td style="padding: 0.7rem">
+                Percentage of failed requests or jobs.
+              </td>
+              <td style="padding: 0.7rem">
+                0.3 % is OK.<br />> 1 % = investigate logs for spikes or bad
+                deploys.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.7rem">📊 Resource Usage</td>
+              <td style="padding: 0.7rem">
+                How much CPU, memory, or disk each service consumes.
+              </td>
+              <td style="padding: 0.7rem">
+                CPU 68 % / Mem 75 % = normal.<br />> 85 % → consider scaling.
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 0.7rem">🧩 Trace Duration</td>
+              <td style="padding: 0.7rem">
+                End-to-end time for a request across services.
+              </td>
+              <td style="padding: 0.7rem">
+                API → Worker → DB = 480 ms total.<br />Longer = bottleneck in
+                downstream call.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
+      <div class="legend" style="margin-top: 1rem">
+        Read dashboards like a story: <strong>Throughput</strong> shows load,
+        <strong>Latency</strong> shows speed, <strong>Errors</strong> show pain.
+      </div>
+    </div>
 
-  <div class="content" style="max-width:900px; margin:0 auto;">
-    <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
-      <thead style="background:#f9fafb;">
-        <tr>
-          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">Metric Type</th>
-          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">What It Means</th>
-          <th style="padding:0.6rem; border-bottom:1px solid #e5e7eb;">Example & Reading Tip</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding:0.7rem;">🚀 Throughput</td>
-          <td style="padding:0.7rem;">How many requests or jobs your system handles per second/minute.</td>
-          <td style="padding:0.7rem;">120 RPS = healthy traffic.<br/>Sudden drop → possible upstream outage.</td>
-        </tr>
-        <tr>
-          <td style="padding:0.7rem;">⚙️ Latency (p95/p99)</td>
-          <td style="padding:0.7rem;">How long it takes to respond to users. 95% of requests are faster than this.</td>
-          <td style="padding:0.7rem;">p95 = 210 ms → fine.<br/>If p95 > 400 ms → service under load.</td>
-        </tr>
-        <tr>
-          <td style="padding:0.7rem;">❌ Error Rate</td>
-          <td style="padding:0.7rem;">Percentage of failed requests or jobs.</td>
-          <td style="padding:0.7rem;">0.3 % is OK.<br/>> 1 % = investigate logs for spikes or bad deploys.</td>
-        </tr>
-        <tr>
-          <td style="padding:0.7rem;">📊 Resource Usage</td>
-          <td style="padding:0.7rem;">How much CPU, memory, or disk each service consumes.</td>
-          <td style="padding:0.7rem;">CPU 68 % / Mem 75 % = normal.<br/>> 85 % → consider scaling.</td>
-        </tr>
-        <tr>
-          <td style="padding:0.7rem;">🧩 Trace Duration</td>
-          <td style="padding:0.7rem;">End-to-end time for a request across services.</td>
-          <td style="padding:0.7rem;">API → Worker → DB = 480 ms total.<br/>Longer = bottleneck in downstream call.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <!-- Slide 6: Security & Versioning -->
+    <div class="slide" id="security-versioning">
+      <h2>Security & Versioning</h2>
+      <p class="subtitle">
+        Protect what you build · Evolve it without breaking users
+      </p>
 
-  <div class="legend" style="margin-top:1rem;">
-    Read dashboards like a story: <strong>Throughput</strong> shows load, <strong>Latency</strong> shows speed, <strong>Errors</strong> show pain.
-  </div>
-</div>
+      <div class="diagram" style="margin: 1.5rem auto; max-width: 900px">
+        <img
+          src="./assets/security-versioning.png"
+          alt="Security and Versioning Overview"
+        />
+      </div>
 
+      <div class="content" style="max-width: 900px; margin: 0 auto">
+        <h3 style="text-align: center; margin-bottom: 1rem">
+          🛡️ Security Essentials (NestJS / Node Apps)
+        </h3>
 
-<!-- Slide 6: Security & Versioning -->
-<div class="slide" id="security-versioning">
-  <h2>Security & Versioning</h2>
-  <p class="subtitle">Protect what you build · Evolve it without breaking users</p>
+        <ul style="line-height: 1.7">
+          <li>
+            <strong>🔒 Secure HTTP Headers</strong> — use
+            <code>helmet()</code> to enable CSP, X-Frame-Options, HSTS, and XSS
+            protection.
+          </li>
+          <li>
+            <strong>🧹 Input Validation</strong> — enforce strict DTO validation
+            with <code>class-validator</code> & sanitize inputs via
+            <code>ValidationPipe</code>.
+          </li>
+          <li>
+            <strong>🚦 Rate Limiting</strong> — protect endpoints using
+            <code>@nestjs/throttler</code> or Nginx limits (e.g., 100 req/min).
+          </li>
+          <li>
+            <strong>🔑 Secrets & API Keys</strong> — store securely in
+            <code>.env</code> or Vault; never hardcode or commit credentials.
+          </li>
+          <li>
+            <strong>🌐 CORS & CSRF</strong> — explicitly whitelist origins; use
+            CSRF tokens for web clients with sessions.
+          </li>
+          <li>
+            <strong>📜 Logging & Auditing</strong> — log API access, failures,
+            and auth events to centralized systems like Loki.
+          </li>
+          <li>
+            <strong>⚙️ Dependency Hygiene</strong> — run
+            <code>npm audit</code> & automate patching of vulnerable
+            dependencies.
+          </li>
+        </ul>
 
-  <div class="diagram" style="margin: 1.5rem auto; max-width: 900px;">
-    <img src="./assets/security-versioning.png" alt="Security and Versioning Overview" />
-  </div>
+        <h3 style="text-align: center; margin-top: 2rem; margin-bottom: 1rem">
+          📦 Versioning Overview
+        </h3>
+        <ul style="line-height: 1.7">
+          <li>
+            <strong>📖 Semantic Versioning</strong> — follow
+            <code>MAJOR.MINOR.PATCH</code> (e.g., 2.3.1). Breaking changes →
+            major bump.
+          </li>
+          <li>
+            <strong>🌉 API Versioning</strong> — manage multiple API generations
+            using URI (<code>/v1/users</code>) or header (<code>Accept: v2</code
+            >).
+          </li>
+          <li>
+            <strong>⚠️ Deprecation Policy</strong> — return
+            <code>Warning</code> headers; set sunset timelines for old versions.
+          </li>
+          <li>
+            <strong>🧩 Config & Schema Versioning</strong> — version your
+            <code>config.{env}.ts</code> & env schemas per release.
+          </li>
+          <li>
+            <strong>🗄️ DB Migrations</strong> — version schema using Prisma /
+            TypeORM migrations per release tag.
+          </li>
+          <li>
+            <strong>🧾 Release Changelog</strong> — document every version’s API
+            & config changes clearly.
+          </li>
+        </ul>
+      </div>
 
-  <div class="content" style="max-width:900px; margin:0 auto;">
-    <h3 style="text-align:center; margin-bottom:1rem;">🛡️ Security Essentials (NestJS / Node Apps)</h3>
+      <div class="legend" style="margin-top: 1rem">
+        Security prevents damage · Versioning prevents chaos · Both enable safe
+        evolution
+      </div>
+    </div>
 
-    <ul style="line-height:1.7;">
-      <li><strong>🔒 Secure HTTP Headers</strong> — use <code>helmet()</code> to enable CSP, X-Frame-Options, HSTS, and XSS protection.</li>
-      <li><strong>🧹 Input Validation</strong> — enforce strict DTO validation with <code>class-validator</code> & sanitize inputs via <code>ValidationPipe</code>.</li>
-      <li><strong>🚦 Rate Limiting</strong> — protect endpoints using <code>@nestjs/throttler</code> or Nginx limits (e.g., 100 req/min).</li>
-      <li><strong>🔑 Secrets & API Keys</strong> — store securely in <code>.env</code> or Vault; never hardcode or commit credentials.</li>
-      <li><strong>🌐 CORS & CSRF</strong> — explicitly whitelist origins; use CSRF tokens for web clients with sessions.</li>
-      <li><strong>📜 Logging & Auditing</strong> — log API access, failures, and auth events to centralized systems like Loki.</li>
-      <li><strong>⚙️ Dependency Hygiene</strong> — run <code>npm audit</code> & automate patching of vulnerable dependencies.</li>
-    </ul>
+    <!-- Slide 6B: API Versioning Strategy -->
+    <div class="slide" id="api-versioning-strategy">
+      <h2>API Versioning Strategy</h2>
+      <p class="subtitle">
+        Evolve your APIs safely · Support old clients gracefully
+      </p>
 
-    <h3 style="text-align:center; margin-top:2rem; margin-bottom:1rem;">📦 Versioning Overview</h3>
-    <ul style="line-height:1.7;">
-      <li><strong>📖 Semantic Versioning</strong> — follow <code>MAJOR.MINOR.PATCH</code> (e.g., 2.3.1). Breaking changes → major bump.</li>
-      <li><strong>🌉 API Versioning</strong> — manage multiple API generations using URI (<code>/v1/users</code>) or header (<code>Accept: v2</code>).</li>
-      <li><strong>⚠️ Deprecation Policy</strong> — return <code>Warning</code> headers; set sunset timelines for old versions.</li>
-      <li><strong>🧩 Config & Schema Versioning</strong> — version your <code>config.{env}.ts</code> & env schemas per release.</li>
-      <li><strong>🗄️ DB Migrations</strong> — version schema using Prisma / TypeORM migrations per release tag.</li>
-      <li><strong>🧾 Release Changelog</strong> — document every version’s API & config changes clearly.</li>
-    </ul>
-  </div>
-
-  <div class="legend" style="margin-top:1rem;">
-    Security prevents damage · Versioning prevents chaos · Both enable safe evolution
-  </div>
-</div>
-
-
-
-
- <!-- Slide 6B: API Versioning Strategy -->
-<div class="slide" id="api-versioning-strategy">
-  <h2>API Versioning Strategy</h2>
-  <p class="subtitle">Evolve your APIs safely · Support old clients gracefully</p>
-
-  <!-- Code Demo Block -->
-  <div style="background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
-              border:1px solid #e2e8f0; border-radius:10px; padding:1rem; max-width:900px;
-              margin:1.5rem auto;">
-    <h3 style="text-align:center; font-size:1rem; margin-bottom:0.5rem; color:#334155;">
-      💡 NestJS Example: Multi-version Controllers
-    </h3>
-    <pre style="background:#f9fafb; padding:1rem; border-radius:8px; font-size:0.9rem; 
-                overflow-x:auto; border:1px solid #e2e8f0; color:#1e293b;">
+      <!-- Code Demo Block -->
+      <div
+        style="
+          background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          padding: 1rem;
+          max-width: 900px;
+          margin: 1.5rem auto;
+        "
+      >
+        <h3
+          style="
+            text-align: center;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+          "
+        >
+          💡 NestJS Example: Multi-version Controllers
+        </h3>
+        <pre
+          style="
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+          "
+        >
 // main.ts
 import { VersioningType } from '@nestjs/common';
 
@@ -397,48 +640,96 @@ export class UsersV2Controller {
     return [{ id: 1, fullName: 'Alice Johnson', isActive: true }];
   }
 }
-    </pre>
-    <p style="font-size:0.85rem; color:#475569; margin-top:0.5rem; text-align:center;">
-      Supports both URI (<code>/v2/users</code>) and header-based (<code>Accept-Version: 2</code>) versioning.
-    </p>
-  </div>
+    </pre
+        >
+        <p
+          style="
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 0.5rem;
+            text-align: center;
+          "
+        >
+          Supports both URI (<code>/v2/users</code>) and header-based (<code
+            >Accept-Version: 2</code
+          >) versioning.
+        </p>
+      </div>
 
-  <!-- Strategy Checklist -->
-  <div class="content" style="max-width:900px; margin:0 auto;">
-    <h3 style="text-align:center; margin-top:1.5rem;">🧩 Versioning Strategy Checklist</h3>
-    <ul style="line-height:1.7;">
-      <li><strong>🧮 Semantic Versioning</strong> — maintain <code>MAJOR.MINOR.PATCH</code> (e.g., 2.1.0 → 2.2.0).</li>
-      <li><strong>🛣️ API Versioning</strong> — expose both <code>/v1</code> and <code>/v2</code> routes; migrate clients gradually.</li>
-      <li><strong>📢 Deprecation Policy</strong> — send <code>Warning</code> headers (“v1 to be removed by Jan 2026”).</li>
-      <li><strong>📘 Swagger per Version</strong> — maintain <code>/docs/v1</code> & <code>/docs/v2</code> in Swagger UI.</li>
-      <li><strong>🧪 Version-specific Tests</strong> — regression suite ensures backward compatibility.</li>
-      <li><strong>🕰️ Graceful Sunset</strong> — support 2 active API versions before full retirement.</li>
-      <li><strong>🔄 Backward Compatibility</strong> — deprecate before delete; avoid breaking field removals.</li>
-      <li><strong>🗃️ Schema & Contract Sync</strong> — align DB migrations and OpenAPI contracts per version.</li>
-    </ul>
+      <!-- Strategy Checklist -->
+      <div class="content" style="max-width: 900px; margin: 0 auto">
+        <h3 style="text-align: center; margin-top: 1.5rem">
+          🧩 Versioning Strategy Checklist
+        </h3>
+        <ul style="line-height: 1.7">
+          <li>
+            <strong>🧮 Semantic Versioning</strong> — maintain
+            <code>MAJOR.MINOR.PATCH</code> (e.g., 2.1.0 → 2.2.0).
+          </li>
+          <li>
+            <strong>🛣️ API Versioning</strong> — expose both
+            <code>/v1</code> and <code>/v2</code> routes; migrate clients
+            gradually.
+          </li>
+          <li>
+            <strong>📢 Deprecation Policy</strong> — send
+            <code>Warning</code> headers (“v1 to be removed by Jan 2026”).
+          </li>
+          <li>
+            <strong>📘 Swagger per Version</strong> — maintain
+            <code>/docs/v1</code> & <code>/docs/v2</code> in Swagger UI.
+          </li>
+          <li>
+            <strong>🧪 Version-specific Tests</strong> — regression suite
+            ensures backward compatibility.
+          </li>
+          <li>
+            <strong>🕰️ Graceful Sunset</strong> — support 2 active API versions
+            before full retirement.
+          </li>
+          <li>
+            <strong>🔄 Backward Compatibility</strong> — deprecate before
+            delete; avoid breaking field removals.
+          </li>
+          <li>
+            <strong>🗃️ Schema & Contract Sync</strong> — align DB migrations and
+            OpenAPI contracts per version.
+          </li>
+        </ul>
 
-    <!-- Additional Real-World Strategies -->
-    <h3 style="text-align:center; margin-top:1.5rem;">⚙️ Additional Versioning Strategies</h3>
-    <ul style="line-height:1.7;">
-      <li><strong>🧾 Query Param Versioning</strong> — <code>/users?version=2</code> (simple but less RESTful; used by legacy APIs).</li>
-      <li><strong>📦 Media-Type Versioning</strong> — via header: <code>Accept: application/vnd.api+json;version=2</code> (used by GitHub, Stripe).</li>
-    </ul>
-  </div>
+        <!-- Additional Real-World Strategies -->
+        <h3 style="text-align: center; margin-top: 1.5rem">
+          ⚙️ Additional Versioning Strategies
+        </h3>
+        <ul style="line-height: 1.7">
+          <li>
+            <strong>🧾 Query Param Versioning</strong> —
+            <code>/users?version=2</code> (simple but less RESTful; used by
+            legacy APIs).
+          </li>
+          <li>
+            <strong>📦 Media-Type Versioning</strong> — via header:
+            <code>Accept: application/vnd.api+json;version=2</code> (used by
+            GitHub, Stripe).
+          </li>
+        </ul>
+      </div>
 
-  <div class="legend" style="margin-top:1rem;">
-    Example: <code>/v1/users</code> → legacy schema | <code>/v2/users</code> → enhanced safely
-  </div>
-</div>
-
-
-
+      <div class="legend" style="margin-top: 1rem">
+        Example: <code>/v1/users</code> → legacy schema |
+        <code>/v2/users</code> → enhanced safely
+      </div>
+    </div>
 
     <!-- Slide 7: Scaling the Application Layer -->
     <div class="slide" id="scaling-app-layer">
       <h2>Scaling the Application Layer</h2>
       <p class="subtitle">Why we scale web/app servers before the database</p>
       <div class="diagram">
-        <img src="./assets/scaling-app-layer.jpg" alt="Scaling Application Layer Diagram" />
+        <img
+          src="./assets/scaling-app-layer.jpg"
+          alt="Scaling Application Layer Diagram"
+        />
       </div>
       <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap">
         <div style="flex: 1; min-width: 280px">
@@ -490,7 +781,10 @@ export class UsersV2Controller {
       <h2>Making Applications Stateless</h2>
       <p class="subtitle">Scaling freely by moving state out of the web tier</p>
       <div class="diagram">
-        <img src="./assets/making-app-stateless.jpg" alt="Stateless Applications Diagram" />
+        <img
+          src="./assets/making-app-stateless.jpg"
+          alt="Stateless Applications Diagram"
+        />
       </div>
       <div class="content">
         <p>
@@ -535,13 +829,15 @@ export class UsersV2Controller {
       </div>
     </div>
 
-
     <!-- Slide 9: Adding a Caching Layer -->
     <div class="slide" id="adding-caching-layer">
       <h2>Adding a Caching Layer</h2>
       <p class="subtitle">Accelerating reads and shielding the database</p>
       <div class="diagram">
-        <img src="./assets/adding-cache-layer.jpg" alt="Caching Layer Diagram" />
+        <img
+          src="./assets/adding-cache-layer.jpg"
+          alt="Caching Layer Diagram"
+        />
       </div>
       <div class="content">
         <p>
@@ -587,11 +883,16 @@ export class UsersV2Controller {
     <!-- Slide 10: Scaling the Database: Replication -->
     <div class="slide" id="scaling-database-replication">
       <h2>Scaling the Database: Replication</h2>
-      <p class="subtitle">Separate reads and writes across primary and replicas</p>
+      <p class="subtitle">
+        Separate reads and writes across primary and replicas
+      </p>
       <div class="diagram">
-        <img src="./assets/scaling-database.jpg" alt="Scaling Database with Replication Diagram" />
+        <img
+          src="./assets/scaling-database.jpg"
+          alt="Scaling Database with Replication Diagram"
+        />
       </div>
-   <div class="content" style="max-width: 1000px; margin: 0 auto">
+      <div class="content" style="max-width: 1000px; margin: 0 auto">
         <p>
           Multiple app servers remove compute bottlenecks, but a
           <strong>single primary DB</strong> can still limit throughput. The
@@ -640,7 +941,8 @@ export class UsersV2Controller {
       </div>
     </div>
 
-     <div class="slide" id="api-gateway-edge-security">
+    <!-- Slide 11: API Gateway + Edge Security -->
+    <div class="slide" id="api-gateway-edge-security">
       <h2>API Gateway + Edge Security</h2>
       <p class="subtitle">
         Centralized entrypoint for auth, rate limits, routing, and protection
@@ -698,7 +1000,7 @@ export class UsersV2Controller {
       </div>
     </div>
 
-        <!-- Slide 11: The Big Picture -->
+    <!-- Slide 12: The Big Picture -->
     <div class="slide" id="big-picture">
       <h2>The Big Picture</h2>
       <p class="subtitle">
@@ -732,71 +1034,130 @@ export class UsersV2Controller {
       </div>
     </div>
 
-    <!-- Slide 11: CoE Talks -->
+    <!-- Slide 13: CoE Talks -->
     <div class="slide" id="coe-talks">
-      <h2>CoE Talks</h2>
-      <div class="content" style="text-align:center"><p>Coming Soon: Coding standards, exercises, modularization</p></div>
+      <h2>CoE NestJS Talks</h2>
+      <div class="content content-centered">
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+        <div style="flex: 1; min-width: 300px;">
+          <ul style="text-align: left; line-height: 1.8;">
+            <li><strong>Boilerplates</strong></li>
+            <li><strong>Project Clone</strong></li>
+            <li><strong>main.ts, worker.main.ts</strong>
+              <ul>
+                <li>CORS</li>
+                <li>Request size limiting</li>
+                <li>Security headers</li>
+                <li>Versioning</li>
+                <li>Default route handling</li>
+                <li>Route not found handling</li>
+                <li>Swagger documentation</li>
+                <li>Global pipes, interceptors, filters</li>
+                <li>Custom logger configuration</li>
+              </ul>
+            </li>
+            <li><strong>app.module.ts, worker.module.ts</strong>
+              <ul>
+                <li>Registering Modules, APIs, and Services</li>
+                <li>Middlewares based on route slug/regex</li>
+              </ul>
+            </li>
+            <li><strong>API folder</strong>
+              <ul>
+                <li>Modules with controllers</li>
+                <li>Structure: .module.ts, .service.ts, .controller.ts, dto/, utils/</li>
+              </ul>
+            </li>
+            <li><strong>Services folder</strong>
+              <ul>
+                <li>Shared 3rd party common services for both worker and main app</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+          <ul style="text-align: left; line-height: 1.8;">
+            <li><strong>Background</strong>
+              <ul>
+                <li>Worker module (bullmq, bull board UI)</li>
+                <li>Registering queues, adding jobs, processing queues</li>
+                <li>Dead Letter Queue (DLQ)</li>
+                <li>Sample structure: queue/ -> {queue name} -> .ui.module.ts, .module.ts, .events.ts, .processor.ts, .service.ts</li>
+              </ul>
+            </li>
+            <li><strong>config</strong>
+              <ul>
+                <li>App configuration/env module</li>
+              </ul>
+            </li>
+            <li><strong>DB</strong>
+              <ul>
+                <li>Database-related code: .db.service.ts, .db.repository.ts</li>
+                <li>Prisma ORM</li>
+              </ul>
+            </li>
+            <li><strong>Interceptors</strong></li>
+            <li><strong>Logger</strong></li>
+            <li><strong>Middlewares</strong></li>
+            <li><strong>OTEL</strong>
+              <ul>
+                <li>OpenTelemetry + Jaeger-based traceability</li>
+              </ul>
+            </li>
+            <li><strong>Redis</strong>
+              <ul>
+                <li>For cache and queues</li>
+              </ul>
+            </li>
+            <li><strong>artillery</strong>
+              <ul>
+                <li>For load testing</li>
+              </ul>
+            </li>
+            <li><strong>tests</strong>
+              <ul>
+                <li>Playwright unit, functional, and e2e tests</li>
+              </ul>
+            </li>
+            <li><strong>docker-compose.yml</strong>
+              <ul>
+                <li>For local development</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      </div>
     </div>
 
-    <!-- Slide 12: DevOps -->
-    <!-- Slide: CoE DevOps Overall Tasks -->
+    <!-- Slide 14: CoE DevOps Overall Tasks -->
     <div class="slide" id="coe-devops-tasks">
       <h2>CoE DevOps – Overall Tasks</h2>
-    
-      <div class="content" style="display: flex; flex-direction: column; gap: 1.8rem; max-width: 800px; font-size: 1.15rem;">
-        <ul style="line-height: 1.9; list-style: none; padding: 0;">
-          <li>
-            🚀 <strong>Infra Bootup</strong> – Provision base infrastructure across cloud/on-prem with standardized practices.
-          </li>
-          <li>
-            ⚙️ <strong>Infra Config</strong> – Apply configuration management, networking, and security hardening.
-          </li>
-          <li>
-            📦 <strong>Initial App Deployment</strong> – Deploy the first version of the application to validate infra readiness.
-          </li>
-          <li>
-            🔄 <strong>CI/CD</strong> – Set up automated pipelines for builds, testing, and deployments across environments.
-          </li>
-          <li>
-            📊 <strong>Monitoring, Logging & Alerts</strong> – Enable observability stack for proactive issue detection and insights.
-          </li>
-          <li>
-            📝 <strong>Documentation</strong> – Capture setup steps, workflows, and guidelines for reproducibility and scale.
-          </li>
+      <div class="content content-columns" style="max-width:800px; margin:0 auto; font-size:1.15rem;">
+        <ul style="line-height: 1.9; list-style: none; padding: 0">
+          <li>🚀 <strong>Infra Bootup</strong> – Provision base infrastructure across cloud/on-prem with standardized practices.</li>
+          <li>⚙️ <strong>Infra Config</strong> – Apply configuration management, networking, and security hardening.</li>
+          <li>📦 <strong>Initial App Deployment</strong> – Deploy the first version of the application to validate infra readiness.</li>
+          <li>🔄 <strong>CI/CD</strong> – Set up automated pipelines for builds, testing, and deployments across environments.</li>
+          <li>📊 <strong>Monitoring, Logging & Alerts</strong> – Enable observability stack for proactive issue detection and insights.</li>
+          <li>📝 <strong>Documentation</strong> – Capture setup steps, workflows, and guidelines for reproducibility and scale.</li>
         </ul>
       </div>
     </div>
 
-    <!-- Slide: Staging Infrastructure -->
+    <!-- Slide 15: Staging Infrastructure -->
     <div class="slide" id="staging-infrastructure">
       <h2>Staging Infrastructure</h2>
-      <p class="subtitle">
-        A lightweight replica of production for controlled testing & validation
-      </p>
-    
-      <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-        <!-- Left Column (Text) -->
-        <div style="flex: 1; min-width: 350px">
+      <p class="subtitle">A lightweight replica of production for controlled testing & validation</p>
+      <div class="content content-columns">
+        <div class="col-left">
           <p><strong>Core Components</strong></p>
           <ul>
-            <li>
-              <strong>Management Node</strong> — jump server, hosts CI/CD & env setup,
-              can serve as reverse proxy/LB, only externally accessible.
-            </li>
-            <li>
-              <strong>App Nodes</strong> — run backend & frontend, exposed via LB/rev proxy,
-              network-restricted (not directly accessible).
-            </li>
-            <li>
-              <strong>Database & Redis</strong> — DB for staging workloads, Redis inside (cache)
-              or managed (stateful). Both strictly network-protected, no direct local access.
-            </li>
-            <li>
-              <strong>S3 / Object Storage</strong> — used for storing artifacts,
-              static assets, and backups.
-            </li>
+            <li><strong>Management Node</strong> — jump server, hosts CI/CD & env setup, can serve as reverse proxy/LB, only externally accessible.</li>
+            <li><strong>App Nodes</strong> — run backend & frontend, exposed via LB/rev proxy, network-restricted (not directly accessible).</li>
+            <li><strong>Database & Redis</strong> — DB for staging workloads, Redis inside (cache) or managed (stateful). Both strictly network-protected, no direct local access.</li>
+            <li><strong>S3 / Object Storage</strong> — used for storing artifacts, static assets, and backups.</li>
           </ul>
-    
           <p><strong>Monitoring & Logging</strong></p>
           <ul>
             <li><strong>Prometheus + Node Exporter</strong> — system metrics collection</li>
@@ -805,129 +1166,89 @@ export class UsersV2Controller {
             <li><strong>Slack Webhook</strong> — sends alerts directly to Slack</li>
           </ul>
         </div>
-    
-        <!-- Right Column (Image) -->
-        <div class="diagram" style="flex: 1; min-width: 350px">
-          <img
-            src="./assets/staging-infra.jpg"
-            alt="Staging Infrastructure Diagram"
-          />
+        <div class="col-right diagram-max-900">
+          <img src="./assets/staging-infra.jpg" alt="Staging Infrastructure Diagram" class="diagram-large" />
         </div>
       </div>
-    
       <div class="legend">
-        Net effect: Staging mirrors production at smaller scale — apps, DB, caches, and storage
-        are network-restricted, accessible only via the management node.
-        It enables CI/CD testing, monitoring, and alerting before production rollout.
+        Net effect: Staging mirrors production at smaller scale — apps, DB, caches, and storage are network-restricted, accessible only via the management node. It enables CI/CD testing, monitoring, and alerting before production rollout.
       </div>
     </div>
 
-
-  <!-- Slide: Production Infrastructure -->
-  <div class="slide" id="production-infrastructure">
-    <h2>Production Infrastructure</h2>
-    <p class="subtitle">
-      Production-grade setup with containerized workloads
-    </p>
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-      <div style="flex: 1; min-width: 350px">
-        <p><strong>Apps Deployment</strong></p>
-        <ul>
-          <li><strong>Dockerized apps</strong> — backend and frontend run in containers</li>
-          <li><strong>K3s cluster</strong> — lightweight Kubernetes used for orchestration</li>
-        </ul>
-
-        <p><strong>K3s Benefits</strong></p>
-        <ul>
-          <li>Lightweight & easy to manage Kubernetes</li>
-          <li>Automated scaling & rolling updates</li>
-          <li>Self-healing workloads with centralized networking</li>
-          <li>Bakes path for scaling with early Kubernetes adoption</li>
-          <li>Cost wise very similar to basic server setup</li>
-          <li>Shows the team has kubernetes experience</li>
-        </ul>
-      </div>
-
-      <!-- Right Column (Image) -->
-      <div style="flex: 1; min-width: 350px; text-align: center;">
-        <div class="diagram">
-          <img
-            src="./assets/prod-infra.jpg"
-            alt="Production Infrastructure Diagram"
-            style="max-width: 100%; height: auto;"
-          />
+    <!-- Slide 16: Production Infrastructure -->
+    <div class="slide" id="production-infrastructure">
+      <h2>Production Infrastructure</h2>
+      <p class="subtitle">Production-grade setup with containerized workloads</p>
+      <div class="content content-columns">
+        <div class="col-left">
+          <p><strong>Apps Deployment</strong></p>
+          <ul>
+            <li><strong>Dockerized apps</strong> — backend and frontend run in containers</li>
+            <li><strong>K3s cluster</strong> — lightweight Kubernetes used for orchestration</li>
+          </ul>
+          <p><strong>K3s Benefits</strong></p>
+          <ul>
+            <li>Lightweight & easy to manage Kubernetes</li>
+            <li>Automated scaling & rolling updates</li>
+            <li>Self-healing workloads with centralized networking</li>
+            <li>Bakes path for scaling with early Kubernetes adoption</li>
+            <li>Cost wise very similar to basic server setup</li>
+            <li>Shows the team has kubernetes experience</li>
+          </ul>
+        </div>
+        <div class="col-right diagram-max-900">
+          <div class="diagram">
+            <img src="./assets/prod-infra.jpg" alt="Production Infrastructure Diagram" class="diagram-large" />
+          </div>
         </div>
       </div>
+      <div class="legend">Net effect: Production extends staging by running apps and monitoring/logging inside <strong>K3s</strong> with Docker containers — enabling scalability, resilience, and modern deployment practices.</div>
     </div>
 
-    <div class="legend">
-      Net effect: Production extends staging by running apps and monitoring/logging
-      inside <strong>K3s</strong> with Docker containers — enabling scalability,
-      resilience, and modern deployment practices.
-    </div>
-  </div>
-
-  <!-- Slide: Server & COE Guidelines -->
-  <div class="slide" id="server-coe-guidelines">
-    <h2>Server & COE Guidelines</h2>
-    <p class="subtitle">
-      How servers are used, accessed, and managed for staging and production
-    </p>
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-      <div style="flex: 1; min-width: 350px">
-        <p><strong>Server Usage</strong></p>
-        <ul>
-          <li><strong>Management Node</strong> — access entry point for other servers; holds <strong>CI/CD pipelines</strong> and <strong>Redis</strong> for caching.</li>
-          <li><strong>App Nodes</strong> — servers where actual applications are booted and run.</li>
-          <li><strong>Staging servers</strong> — used for standard deployment, similar to a local environment for testing and validation.</li>
-          <li><strong>Production servers</strong> — form a <strong>K3s cluster</strong> where applications are deployed in containers for scalability, resilience, and centralized management.</li>
-        </ul>
-      </div>
-
-      <!-- Right Column -->
-      <div style="flex: 1; min-width: 350px">
-        <p><strong>Server Access</strong></p>
-        <ul>
-          <li>Log in to servers by first accessing the <strong>management node</strong>.</li>
-          <li>From the management node, access the <strong>app servers</strong>.</li>
-          <li>Access is <strong>only allowed for staging environments</strong>.</li>
+    <!-- Slide 17: Server & COE Guidelines -->
+    <div class="slide" id="server-coe-guidelines">
+      <h2>Server & COE Guidelines</h2>
+      <p class="subtitle">How servers are used, accessed, and managed for staging and production</p>
+      <div class="content content-columns">
+        <div class="col-left">
+          <p><strong>Server Usage</strong></p>
+          <ul>
+            <li><strong>Management Node</strong> — access entry point for other servers; holds <strong>CI/CD pipelines</strong> and <strong>Redis</strong> for caching.</li>
+            <li><strong>App Nodes</strong> — servers where actual applications are booted and run.</li>
+            <li><strong>Staging servers</strong> — used for standard deployment, similar to a local environment for testing and validation.</li>
+            <li><strong>Production servers</strong> — form a <strong>K3s cluster</strong> where applications are deployed in containers for scalability, resilience, and centralized management.</li>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 350px">
+          <p><strong>Server Access</strong></p>
+          <ul>
+            <li>Log in to servers by first accessing the <strong>management node</strong>.</li>
+            <li>From the management node, access the <strong>app servers</strong>.</li>
+            <li>Access is <strong>only allowed for staging environments</strong>.</li>
           <li><strong>No production access</strong> will be shared.
             <ul>
               <li><strong>Exception:</strong> Team Leads (TLs) may get access, but only with <strong>PTC approval</strong>.</li>
             </ul>
           </li>
-          <li>Access credentials should <strong>not be shared</strong> with other developers; maximum 1–2 devs per project may have access.</li>
-        </ul>
-
-        <!-- Image Insert -->
-        <div style="margin-top: 1rem; text-align: center;">
-          <img src="./assets/access.jpg" alt="Server Access Flow" style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);" />
-          <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Server Access Flow</p>
+            <li>Access credentials should <strong>not be shared</strong> with other developers; maximum 1–2 devs per project may have access.</li>
+          </ul>
+          <div style="margin-top: 1rem; text-align: left">
+            <img src="./assets/access.jpg" alt="Server Access Flow" class="img-card" />
+            <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem">Server Access Flow</p>
+          </div>
         </div>
       </div>
+      <div class="legend">Net effect: Servers are structured for controlled staging access and secure production deployment.</div>
     </div>
 
-    <div class="legend">
-      Net effect: Servers are structured for controlled staging access and secure production deployment.  
-    </div>
-  </div>
-
-  <!-- Slide: DB & COE Guidelines -->
-  <div class="slide" id="db-coe-guidelines">
-    <h2>DB & COE Guidelines</h2>
-    <p class="subtitle">
-      How do you access databases
-    </p>
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-      <div style="flex: 1; min-width: 350px">
-        <ul>
-          <li><strong>Databases are inside the VNet</strong> and are not publicly accessible — they can only be reached by applications, not directly from your local machine.</li>
+    <!-- Slide 18: DB & COE Guidelines -->
+    <div class="slide" id="db-coe-guidelines">
+      <h2>DB & COE Guidelines</h2>
+      <p class="subtitle">How do you access databases</p>
+      <div class="content content-columns">
+        <div class="col-left">
+          <ul>
+            <li><strong>Databases are inside the VNet</strong> and are not publicly accessible — they can only be reached by applications, not directly from your local machine.</li>
           <li>If access is required, a <strong>client tool such as pgAdmin or phpMyAdmin</strong> can be provided. 
             <ul>
               <li>Direct local DB access will not be shared.</li>
@@ -942,50 +1263,35 @@ export class UsersV2Controller {
           </li>
           <li><strong>Staging DBs</strong> are provided for testing and validation, but even here <strong>local unrestricted access is discouraged</strong>.</li>
           <li>All DB usage must comply with <strong>COE standards</strong> — ensuring security, accountability, and minimal risk of data leaks.</li>
-        </ul>
+          </ul>
+        </div>
+        <div class="col-right">
+          <img src="./assets/access.jpg" alt="Database Access Flow" class="img-card" />
+          <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem">Database Access Flow</p>
+        </div>
       </div>
-
-      <!-- Right Column -->
-      <div style="flex: 1; min-width: 350px; text-align: center;">
-        <img
-          src="./assets/access.jpg"
-          alt="Database Access Flow"
-          style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);"
-        />
-        <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
-          Database Access Flow
-        </p>
-      </div>
+      <div class="legend">Net effect: Database access is tightly controlled — staging is available with restrictions, production access is highly limited to TLs with auditing, and all access follows COE compliance.</div>
     </div>
 
-    <div class="legend">
-      Net effect: Database access is tightly controlled — staging is available with restrictions, production access is highly limited to TLs with auditing, and all access follows COE compliance.  
-    </div>
-  </div>
-
-
-  <!-- Slide: Infra Boot & Config -->
-  <div class="slide" id="infra-boot-config">
-    <h2>How are we booting and configuring the infra?</h2>
-
-    <div class="content" style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-    <div style="flex: 1; min-width: 380px; font-size: 1.05rem; line-height: 1.75;">
-      <p><strong>Infra Bootup ⚡</strong></p>
-      <ul>
-        <li>Most COE projects are <strong>80% on AWS</strong> and <strong>20% on DigitalOcean</strong>.</li>
-        <li>We have <strong>eradicated manual workflows</strong> for infra setup.</li>
-        <li>COE maintains a <strong>common underlying infra</strong> built with <strong>reusable Terraform templates</strong>.</li>
-        <li>For each project, we simply pass variables and Terraform provisions the infrastructure.</li>
-      </ul>
-
-      <p><strong>Infra Config ⚙️</strong></p>
-      <ul>
-        <li>Automates installation of tools like <strong>Node.js, Git</strong>, and other dependencies.</li>
-        <li>Handles <strong>Kubernetes setup</strong> and <strong>cluster creation</strong>.</li>
-        <li>Includes <strong>server hardening</strong> and <strong>network setup</strong> for security.</li>
-        <li>Uses <strong>Ansible reusable templates</strong> for repeatability and consistency.</li>
-      </ul>
+    <!-- Slide 19: Infra Boot & Config -->
+    <div class="slide" id="infra-boot-config">
+      <h2>How are we booting and configuring the infra?</h2>
+      <div class="content content-columns">
+        <div class="col-left" style="font-size:1.05rem; line-height:1.75;">
+          <p><strong>Infra Bootup ⚡</strong></p>
+          <ul>
+            <li>Most COE projects are <strong>80% on AWS</strong> and <strong>20% on DigitalOcean</strong>.</li>
+            <li>We have <strong>eradicated manual workflows</strong> for infra setup.</li>
+            <li>COE maintains a <strong>common underlying infra</strong> built with <strong>reusable Terraform templates</strong>.</li>
+            <li>For each project, we simply pass variables and Terraform provisions the infrastructure.</li>
+          </ul>
+          <p><strong>Infra Config ⚙️</strong></p>
+          <ul>
+            <li>Automates installation of tools like <strong>Node.js, Git</strong>, and other dependencies.</li>
+            <li>Handles <strong>Kubernetes setup</strong> and <strong>cluster creation</strong>.</li>
+            <li>Includes <strong>server hardening</strong> and <strong>network setup</strong> for security.</li>
+            <li>Uses <strong>Ansible reusable templates</strong> for repeatability and consistency.</li>
+          </ul>
 
       <p><strong>Why this works ✅</strong></p>
       <ul>
@@ -993,71 +1299,51 @@ export class UsersV2Controller {
         <li>Reduces human errors and manual intervention.</li>
         <li>Allows <strong>easy scalability</strong> and repeatability for new projects.</li>
       </ul>
-    </div>
-
-      <!-- Right Column -->
-      <div style="flex: 1; min-width: 300px; background: #f9f9f9; padding: 1.2rem 1.5rem; border-radius: 10px; font-size: 1rem; line-height: 1.65;">
-        <p><strong>Quick Definitions</strong></p>
-        <ul>
+        </div>
+        <div style="flex: 1; min-width: 300px;" class="box-gradient">
+          <p><strong>Quick Definitions</strong></p>
+          <ul>
           <li><strong>Terraform 🌍</strong> – An <em>Infrastructure as Code (IaC)</em> tool that lets us provision and manage infra using declarative configs.</li>
           <li><strong>Ansible ⚙️</strong> – A <em>Configuration Management tool</em> that automates server setup, software installs, and infra configuration.</li>
-        </ul>
-
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 3rem;">
-          <div>
-            <img src="./assets/terraform.png" 
-                 alt="Terraform Logo" 
-                 style="max-width: 960px; height: auto; display: block; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 10px;" />
-          </div>
-          <div>
-            <img src="./assets/ansible.png" 
-                 alt="Ansible Logo" 
-                 style="max-width: 960px; height: auto; display: block; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 10px;" />
+          </ul>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:3rem;">
+            <img src="./assets/terraform.png" alt="Terraform Logo" class="img-card" />
+            <img src="./assets/ansible.png" alt="Ansible Logo" class="img-card" />
           </div>
         </div>
-
       </div>
     </div>
-  </div>
 
-   <!-- Slide: App Deployment -->
-  <div class="slide" id="app-deployment">
-    <h2>App Deployment</h2>
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-
-      <!-- Left Column: App Deployment Steps -->
-      <div style="flex: 1; min-width: 350px; font-size: 1.05rem; line-height: 1.7;">
-        <p><strong>Frontend Deployment (Staging & Production) 🖥️</strong></p>
-        <ul>
+    <!-- Slide 20: App Deployment -->
+    <div class="slide" id="app-deployment">
+      <h2>App Deployment</h2>
+      <div class="content content-columns">
+        <div class="col-left" style="font-size:1.05rem; line-height:1.7;">
+          <p><strong>Frontend Deployment (Staging & Production) 🖥️</strong></p>
+          <ul>
           <li>Similar to local setup: <strong>clone repo</strong>, run <strong>install & build commands</strong>.</li>
           <li>Set <strong>environment variables</strong>.</li>
           <li>Execute <strong>stat command using PM2</strong> — keeps app running continuously.</li>
           <li>Sometimes deployment steps are explained <strong>verbally</strong>.</li>
-        </ul>
+          </ul>
         <br>
-
-        <p><strong>Backend Deployment (Staging & Production) 🛠️</strong></p>
-        <ul>
+          <p><strong>Backend Deployment (Staging & Production) 🛠️</strong></p>
+          <ul>
           <li><strong>Staging:</strong> Clone, install, build, env setup, and start with PM2.</li>
           <li><strong>Production:</strong> Dockerize the backend and deploy onto <strong>K3s cluster</strong>.</li>
-        </ul>
-      </div>
-
-      <!-- Right Column: Why Sections -->
-      <div style="flex: 1; min-width: 350px; font-size: 1.05rem; line-height: 1.7;">
-        <p><strong>Why FE only on Server? ⚡</strong></p>
-        <ul>
-          <li>Future plan: move to K3s; currently FE scaling is not a focus.</li>
-          <li>Docker image size is large due to client SDK, so kept on server for now.</li>
-          <li>Easier debugging and iteration for UI changes.</li>
-          <li>Quick deployment cycles without affecting backend orchestration.</li>
-          <li>Keeps frontend deployments lightweight while backend handles heavy logic in K3s.</li>
-        </ul>
-        <br>
-
-        <p><strong>Why BE Staging on Server & Prod on K3s? ⚡</strong></p>
-        <ul>
+          </ul>
+        </div>
+        <div style="flex: 1; min-width: 350px; font-size:1.05rem; line-height:1.7;">
+          <p><strong>Why FE only on Server? ⚡</strong></p>
+          <ul>
+            <li>Future plan: move to K3s; currently FE scaling is not a focus.</li>
+            <li>Docker image size is large due to client SDK, so kept on server for now.</li>
+            <li>Easier debugging and iteration for UI changes.</li>
+            <li>Quick deployment cycles without affecting backend orchestration.</li>
+            <li>Keeps frontend deployments lightweight while backend handles heavy logic in K3s.</li>
+          </ul>
+          <p><strong>Why BE Staging on Server & Prod on K3s? ⚡</strong></p>
+          <ul>
           <strong>Staging:</strong> Simple setup; easier to debug; faster time to market; scaling not required.<br>
           <li>Allows testing <strong>unstable code safely</strong>.</li>
           <li>Quickly reproduce issues similar to local environment.</li>
@@ -1068,271 +1354,195 @@ export class UsersV2Controller {
           <li>Supports <strong>automated scaling</strong> for high load.</li>
           <li>Centralized monitoring, logging, and alerts.</li>
           <li>Ensures <strong>reliability and uptime</strong> for clients.</li>
-        </ul>
+          </ul>
+        </div>
       </div>
-
+      <div class="legend">Net effect: Frontend is deployed directly on servers while backend uses servers for staging and K3s for production.</div>
     </div>
 
-    <div class="legend">
-      Net effect: Frontend is deployed directly on servers while backend uses servers for staging and K3s for production, enabling robustness, fault tolerance, and scalability.
-    </div>
-  </div>
-
-  <!-- Slide: Staging CI/CD Workflow -->
-  <div class="slide" id="staging-cicd-workflow">
-    <h2>Staging CI/CD Workflow</h2>
-    <!-- <p class="subtitle">
-      Staging CI/CD Workflow
-    </p> -->
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-      <div style="flex: 1; min-width: 350px">
-        <p><strong>How it works</strong></p>
-        <ul>
+    <!-- Slide 21: Staging CI/CD Workflow -->
+    <div class="slide" id="staging-cicd-workflow">
+      <h2>Staging CI/CD Workflow</h2>
+      <div class="content content-columns">
+        <div class="col-left">
+          <p><strong>How it works</strong></p>
+          <ul>
           <li><strong>VCS (GitLab/GitHub) pipelines</strong> are used to trigger Jenkins jobs automatically on code changes.</li>
           <li><strong>Jenkins handles the major workflow</strong> — build, test, deploy, and integrations.</li>
           <li>This ensures that the heavy lifting is centralized in Jenkins rather than tied to the VCS provider.</li>
-        </ul>
-
-        <p><strong>Why this approach</strong></p>
-        <ul>
+          </ul>
+          <p><strong>Why this approach</strong></p>
+          <ul>
           <li>Allows flexibility — even if we switch from GitLab to GitHub (or another VCS), <strong>major workflows remain in Jenkins</strong>.</li>
           <li>Keeps the pipeline <strong>consistent across projects</strong>, independent of the VCS provider.</li>
           <li>Provides a single point of control for <strong>builds, deployments, and approvals</strong>.</li>
           <li>Enables <strong>reuse of Jenkins plugins and integrations</strong> across multiple VCS platforms.</li>
-        </ul>
-      </div>
-
-      <!-- Right Column (Image) -->
-      <div style="flex: 1; min-width: 350px; text-align: center;">
-        <img
-          src="./assets/staging-pipeline.jpg"
-          alt="Staging CI/CD Pipeline"
-          style="max-width: 100%; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);"
-        />
-        <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
-          Staging CI/CD Pipeline Flow
-        </p>
+          </ul>
+        </div>
+        <div class="col-right">
+          <img src="./assets/staging-pipeline.jpg" alt="Staging CI/CD Pipeline" class="img-card" />
+          <p style="font-size:0.85rem; color:#666; margin-top:0.5rem">Staging CI/CD Pipeline Flow</p>
+        </div>
       </div>
     </div>
 
-    <div class="legend">
-      Net effect: VCS pipelines act as lightweight triggers, while Jenkins performs the core CI/CD tasks — ensuring portability, consistency, and flexibility in workflows.  
-    </div>
-  </div>
-
-  <!-- Slide: Production CI/CD Workflow -->
-  <div class="slide" id="production-cicd-workflow">
-    <h2>Production CI/CD Workflow</h2>
-
-    <div class="content" style="display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start;">
-      <!-- Left Column -->
-      <div style="flex: 1; min-width: 350px">
-        <p><strong>How it works</strong></p>
-        <ul>
-          <li><strong>Main branch</strong> is the entry point for production deployments.</li>
+    <!-- Slide 22: Production CI/CD Workflow -->
+    <div class="slide" id="production-cicd-workflow">
+      <h2>Production CI/CD Workflow</h2>
+      <div class="content content-columns">
+        <div class="col-left">
+          <p><strong>How it works</strong></p>
+          <ul>
+            <li><strong>Main branch</strong> is the entry point for production deployments.</li>
           <li>Pipeline performs <strong>build and test</strong> before deploying to production.</li>
           <li>A <strong>Docker image</strong> is built, tagged with the latest commit ID, and pushed to the container registry.</li>
           <li>Deployment is triggered via a <strong>CLI tool</strong> that updates workloads in Kubernetes.</li>
           <li><strong>Hotfixes</strong> to the main branch are also supported for urgent production issues.</li>
+          </ul>
+          <p><strong>Why this approach</strong></p>
+          <ul>
+            <li>Ensures production builds are always <strong>tested and reproducible</strong>.</li>
+            <li>Kubernetes deployments are <strong>automated and versioned</strong> via commit-based Docker tags.</li>
+            <li>Separates staging and production flows for <strong>better reliability and control</strong>.</li>
+            <li>Allows fast and safe <strong>hotfix deployments</strong> without bypassing the main CI/CD process.</li>
+          </ul>
+          <div style="text-align: center; margin-top: auto;">
+            <img
+              src="./assets/jenkins.jpg"
+              alt="Jenkins Workflow"
+              style="max-width: 80%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+            />
+          </div>
+        </div>
+        <div class="col-right">
+          <img src="./assets/prod-pipeline.jpg" alt="Production CI/CD Workflow" class="img-card" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 23: Jenkins Hands-On -->
+    <div class="slide" id="jenkins-hands-on">
+      <h2>Jenkins Hands-On 🛠️</h2>
+      <div class="content" style="font-size:1.05rem; line-height:1.3;">
+        Practical exposure to CI/CD workflows, job creation, and pipeline execution with Jenkins.
+      </div>
+      <div style="margin-top:0.5rem; height: 80rem; display: flex; justify-content: center; align-items: center;">
+        <img src="./assets/jenkins-dashboard.png" alt="Jenkins Dashboard" class="img-card" style="max-width:60%;" />
+      </div>
+      <div class="legend">
+        Net effect: Understand and apply Jenkins pipelines for automated build, test, and deployment workflows.
+      </div>
+    </div>
+
+    <!-- Slide 24: Monitoring & Logging-->
+    <div class="slide" id="monitoring-logging">
+      <h2>Monitoring & Logging Tools</h2>
+      <div class="content content-columns" style="margin-top: 4rem;">
+        <div class="col-left">
+          <p>Monitoring and logging are essential to ensure system health, detect issues early, and maintain observability across infrastructure and applications. Alerts help respond proactively before customers are affected.</p>
+          <p><strong>Tools we use:</strong></p>
+          <ul>
+            <li>Prometheus — collects system and application metrics.</li>
+            <li>Grafana — visualizes metrics with dashboards.</li>
+            <li>Loki — aggregates and stores logs for querying.</li>
+            <li>Uptime Kuma — monitors service uptime and alerts on failures.</li>
+            <li>Blackbox — monitors external endpoints and API availability.</li>
+          </ul>
+        </div>
+        <div class="col-right tools-grid">
+          <div style="text-align:center">
+            <img src="./assets/prometheus.png" alt="Prometheus" style="max-width:140px" /><p>Prometheus</p>
+          </div>
+          <div style="text-align:center">
+            <img src="./assets/grafana.png" alt="Grafana" style="max-width:140px" /><p>Grafana</p>
+          </div>
+          <div style="text-align:center">
+            <img src="./assets/loki.png" alt="Loki" style="max-width:140px" /><p>Loki</p>
+          </div>
+          <div style="text-align:center">
+            <img src="./assets/uptime.png" alt="Uptime Kuma" style="max-width:140px" /><p>Uptime Kuma</p>
+          </div>
+          <div style="text-align:center; grid-column: span 2">
+            <img src="./assets/blackbox.png" alt="Blackbox" style="max-width:140px" /><p>Blackbox</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 25: Monitoring & Logging Sample View-->
+    <div class="slide" id="monitoring-logging-sample">
+      <h2 style="text-align:center">Monitoring and Logging Sample View</h2>
+      <div class="content monitoring-row">
+        <div style="text-align:center; flex:1 1 45%; max-width:45%">
+          <img src="./assets/monitoring-view.png" alt="Monitoring View" style="width:100%" /><p>Monitoring View</p>
+        </div>
+        <div style="text-align:center; flex:1 1 45%; max-width:45%">
+          <img src="./assets/logging-view.png" alt="Logging View" style="width:100%" /><p>Logging View</p>
+        </div>
+        <div style="text-align:center; flex:1 1 90%; max-width:90%; margin-top:2rem;">
+          <img src="./assets/uptime-view.png" alt="Uptime View" style="width:100%" /><p>Uptime View</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 26: Monitoring & Logging Hands-On -->
+    <div class="slide" id="monitoring-logging-handson">
+      <h2 style="text-align:center">Monitoring & Logging Hands-On</h2>
+      <div class="content" style="margin-top:2rem; font-size:1.1rem; line-height:1.6;">
+        <p>In this session, we will demonstrate how and where to locate logs on these dashboards...</p>
+        <ul style="margin-top:1rem">
+          <li>Locate system and application logs on the monitoring dashboard</li>
+          <li>Understand different log types and their significance</li>
+          <li>Identify key performance metrics and alerts</li>
         </ul>
-
-        <p><strong>Why this approach</strong></p>
-        <ul>
-          <li>Ensures production builds are always <strong>tested and reproducible</strong>.</li>
-          <li>Kubernetes deployments are <strong>automated and versioned</strong> via commit-based Docker tags.</li>
-          <li>Separates staging and production flows for <strong>better reliability and control</strong>.</li>
-          <li>Allows fast and safe <strong>hotfix deployments</strong> without bypassing the main CI/CD process.</li>
-        </ul>
-
-        <div style="text-align: center; margin-top: auto;">
-          <img
-            src="./assets/jenkins.jpg"
-            alt="Jenkins Workflow"
-            style="max-width: 80%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
-          />
-        </div>
-      </div>
-
-      <!-- Right Column (Image) -->
-      <div style="flex: 1; min-width: 350px; text-align: center;">
-        <img
-          src="./assets/prod-pipeline.jpg"
-          alt="Production CI/CD Workflow"
-          style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
-        />
       </div>
     </div>
-  </div>
 
-  <!-- Slide: Jenkins Hands-On -->
-  <div class="slide" id="jenkins-hands-on">
-    <h2>Jenkins Hands-On 🛠️</h2>
-
-    <div class="content" style="font-size: 1.05rem; line-height: 1.3; margin-top: 0.5rem;">
-      Practical exposure to CI/CD workflows, job creation, and pipeline execution with Jenkins.
-    </div>
-    
-    <div style="margin-top: 0.5rem; text-align: center;">
-      <img src="./assets/jenkins-dashboard.png" alt="Jenkins Dashboard" style="max-width: 60%; height: auto;" />
-    </div>
-    
-
-    <div class="legend">
-      Net effect: Understand and apply Jenkins pipelines for automated build, test, and deployment workflows.
-    </div>
-  </div>
-
-  <!-- Slide: Monitoring & Logging-->
-  <div class="slide" id="monitoring-logging">
-    <h2>Monitoring & Logging Tools</h2>
-  
-    <div class="content" style="display: flex; gap: 3rem; margin-top: 1rem; flex-wrap: wrap; align-items: flex-start;">
-      
-      <!-- Left Column: Text -->
-      <div style="flex: 1; min-width: 300px; font-size: 1.05rem; line-height: 1.5;">
-        <p>
-          Monitoring and logging are essential to ensure system health, detect issues early, 
-          and maintain observability across infrastructure and applications. 
-          Alerts help respond proactively before customers are affected.
-        </p>
-        <p><strong>Tools we use:</strong></p>
-        <ul>
-          <li>Prometheus — collects system and application metrics.</li>
-          <li>Grafana — visualizes metrics with dashboards.</li>
-          <li>Loki — aggregates and stores logs for querying.</li>
-          <li>Uptime Kuma — monitors service uptime and alerts on failures.</li>
-          <li>Blackbox — monitors external endpoints and API availability.</li>
-        </ul>
+    <!-- Slide 27: Alerts and Notifications Overview -->
+    <div class="slide" id="alerts-and-notifications-sample">
+      <h2 style="text-align:center">Alerts and Notifications Overview</h2>
+      <div class="content monitoring-row">
+        <div style="text-align:center; flex:1 1 45%; max-width:45%"><img src="./assets/uptime-alert.png" alt="Uptime Alert" style="width:100%" /><p>Uptime Alert</p></div>
+        <div style="text-align:center; flex:1 1 45%; max-width:45%"><img src="./assets/jenkins-alert.png" alt="Jenkins Alert" style="width:100%" /><p>Jenkins Alert</p></div>
+        <div style="text-align:center; flex:1 1 45%; max-width:45%; margin-top:2rem;"><img src="./assets/resource-alert.png" alt="Resource Alert" style="width:100%" /><p>Resource Alert</p></div>
+        <div style="text-align:center; flex:1 1 45%; max-width:45%; margin-top:2rem;"><img src="./assets/db-backup-alert.png" alt="DB Backup Alert" style="width:100%" /><p>DB Backup Alert</p></div>
       </div>
-  
-      <!-- Right Column: Images -->
-      <div style="flex: 1; min-width: 250px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; justify-items: center; align-items: center;">
-        <div style="text-align: center;">
-          <img src="./assets/prometheus.png" alt="Prometheus" style="max-width: 140px; height: auto;" />
-          <p>Prometheus</p>
-        </div>
-        <div style="text-align: center;">
-          <img src="./assets/grafana.png" alt="Grafana" style="max-width: 140px; height: auto;" />
-          <p>Grafana</p>
-        </div>
-        <div style="text-align: center;">
-          <img src="./assets/loki.png" alt="Loki" style="max-width: 140px; height: auto;" />
-          <p>Loki</p>
-        </div>
-        <div style="text-align: center;">
-          <img src="./assets/uptime.png" alt="Uptime Kuma" style="max-width: 140px; height: auto;" />
-          <p>Uptime Kuma</p>
-        </div>
-        <div style="text-align: center; grid-column: span 2;">
-          <img src="./assets/blackbox.png" alt="Blackbox" style="max-width: 140px; height: auto;" />
-          <p>Blackbox</p>
-        </div>
-      </div>
-  
-    </div>
-  </div>
-  
-  <!-- Slide: Monitoring & Logging Sample View-->
-  <div class="slide" id="monitoring-logging-sample">
-    <h2 style="text-align: center;">Monitoring and Logging Sample View</h2>
-  
-    <div class="content" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
-  
-      <!-- First row: Monitoring + Logging -->
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
-        <img src="./assets/monitoring-view.png" alt="Monitoring View" style="width: 100%; height: auto;" />
-        <p>Monitoring View</p>
-      </div>
-  
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
-        <img src="./assets/logging-view.png" alt="Logging View" style="width: 100%; height: auto;" />
-        <p>Logging View</p>
-      </div>
-  
-      <!-- Second row: Uptime -->
-      <div style="text-align: center; flex: 1 1 90%; max-width: 90%; margin-top: 2rem;">
-        <img src="./assets/uptime-view.png" alt="Uptime View" style="width: 100%; height: auto;" />
-        <p>Uptime View</p>
-      </div>
-  
-    </div>
-  </div>
-
-  <!-- Slide: Monitoring & Logging Demo-->
-  <div class="slide" id="monitoring-logging-handson">
-    <h2 style="text-align: center;">Monitoring & Logging Handson</h2>
-  
-    <div class="content" style="margin-top: 2rem; font-size: 1.1rem; line-height: 1.6;">
-      <p>
-        In this session, we will demonstrate how and where to locate logs on these dashboards. 
-        You will learn to navigate the monitoring and logging tools effectively and identify key metrics and events.
-      </p>
-  
-      <ul style="margin-top: 1rem;">
-        <li>Locate system and application logs on the monitoring dashboard</li>
-        <li>Understand different log types and their significance</li>
-        <li>Identify key performance metrics and alerts</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Slide: Alerts and Notifications Sample-->
-  <div class="slide" id="alerts-and-notifications-sample">
-    <h2 style="text-align: center;">Alerts and Notifications Overview</h2>
-  
-    <div class="content" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
-  
-      <!-- First row: Uptime + Jenkins -->
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
-        <img src="./assets/uptime-alert.png" alt="Uptime Alert" style="width: 100%; height: auto;" />
-        <p>Uptime Alert</p>
-      </div>
-  
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%;">
-        <img src="./assets/jenkins-alert.png" alt="Jenkins Alert" style="width: 100%; height: auto;" />
-        <p>Jenkins Alert</p>
-      </div>
-  
-      <!-- Second row: Resource + DB Backup -->
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%; margin-top: 2rem;">
-        <img src="./assets/resource-alert.png" alt="Resource Alert" style="width: 100%; height: auto;" />
-        <p>Resource Alert</p>
-      </div>
-  
-      <div style="text-align: center; flex: 1 1 45%; max-width: 45%; margin-top: 2rem;">
-        <img src="./assets/db-backup-alert.png" alt="DB Backup Alert" style="width: 100%; height: auto;" />
-        <p>DB Backup Alert</p>
-      </div>
-  
-    </div>
-  </div>
-  
-  
-
-    <!-- Slide 13: When to Use What -->
-    <div class="slide" id="when-to-use-what">
-      <h2>When to Use What?</h2>
-      <div class="content" style="text-align:center"><p>Coming Soon: DB, tools, metrics, load testing</p></div>
     </div>
 
-    <!-- Slide 14: Whom to Reach When -->
+    <!-- Slide 28: Whom to Reach for What -->
     <div class="slide" id="whom-to-reach">
-      <h2>Whom to Reach When?</h2>
-      <div class="content" style="text-align:center"><p>Coming Soon: Escalation paths & points of contact</p></div>
+      <h2>Whom to Reach for What?</h2>
+      <div class="content content-centered" style="display: flex; align-items: center; justify-content: center; height: 100vh;">
+        <p>Coming Soon: Escalation paths & points of contact</p>
+      </div>
     </div>
 
-    <!-- Slide 15: Set Stage for Next Session -->
-    <div class="slide" id="next-session">
-      <h2>Set Stage for Next Session</h2>
-      <div class="content" style="text-align:center"><p>Coming Soon: Preparation for upcoming topics</p></div>
+    <!-- Slide 29: Exercise -->
+    <div class="slide" id="nest-exercise">
+      <h2>NestJS Exercise</h2>
+      <div class="content content-centered">
+        <ul style="text-align: left;"">
+          <li>Implement a basic CRUD API for managing users.</li>
+          <li>Use <strong>DTOs</strong> for input validation and <strong>class-validator</strong> for sanitization.</li>
+          <li>Enable <strong>API versioning</strong> using URI-based versioning.</li>
+          <li>Secure the API with <strong>helmet</strong> and <strong>rate limiting</strong>.</li>
+          <li>Document the API using <strong>Swagger</strong>.</li>
+        </ul>
+      </div>
+      <div class="legend">
+        Set the GitLab repository permissions to <strong>internal</strong> and share the repository link in the designated channel.
+      </div>
     </div>
 
-    <!-- Slide 16: Thanks -->
+    <!-- Slide 30: Thanks -->
     <div class="slide" id="thanks">
-      <h2>Thanks</h2>
-      <div class="content" style="text-align:center"><p>Wrap-up & acknowledgments</p></div>
+      <div class="slide" id="thanks" style="display: flex; align-items: center; justify-content: center; height: 100vh; animation: fadeIn 1.5s ease;">
+        <h2 style="font-family: 'Pacifico', cursive; font-size: 3rem; color: #2563eb; text-align: center;">
+        Thank You!
+        <br />
+        Open for Questions
+        </h2>
+      </div>
     </div>
 
     <script>
