@@ -1079,9 +1079,72 @@ export class UsersV2Controller {
       </div>
     </div>
 
+    <div class="slide" id="what-is-devops-question">
+      <h2 style="font-size:2.2rem;">🤔 What is DevOps?</h2>
+      <div class="content" style="text-align:center; margin-top:120px; font-size:1.4rem; color:#555;">
+        <p>Let’s start by understanding the <strong>core idea</strong> behind DevOps before diving into its practices.</p>
+      </div>
+    </div>
+
+    <div class="slide" id="what-is-devops-answer">
+      <h2>🤝 What is DevOps?</h2>
+      <div class="content" style="max-width:850px; margin:0 auto; font-size:1.15rem; line-height:1.9;">
+        <p>
+          <strong>DevOps</strong> is a culture and set of practices that combine 
+          <strong>software development (Dev)</strong> and <strong>IT operations (Ops)</strong> 
+          to deliver applications <strong>faster, more reliably,</strong> and with <strong>continuous improvement.</strong>
+        </p>
+    
+        <ul style="list-style:none; padding:0; margin-top:1.5rem;">
+          <li>⚙️ <strong>Collaboration:</strong> Bridges the gap between development and operations teams.</li>
+          <li>🚀 <strong>Automation:</strong> Streamlines code integration, testing, deployment, and monitoring.</li>
+          <li>📦 <strong>Continuous Delivery:</strong> Enables rapid, reliable, and repeatable releases.</li>
+          <li>📈 <strong>Feedback Loops:</strong> Monitors performance and user feedback for continuous improvement.</li>
+          <li>🔄 <strong>Culture of Ownership:</strong> Teams share responsibility from build → release → run.</li>
+        </ul>
+    
+        <p style="margin-top:2rem; font-size:1.1rem; color:#555;">
+          💡 In short — DevOps is not a toolset, but a <strong>mindset</strong> focused on <strong>speed, quality, and collaboration.</strong>
+        </p>
+      </div>
+    </div>
+    
+
+    <div class="slide" id="agenda">
+      <h2>🗓️ Agenda</h2>
+      <div class="content" style="max-width:900px; margin:0 auto; font-size:1.15rem; line-height:1.9;">
+        <p style="margin-bottom:1.5rem;">
+          The goal of this discussion is to bring clarity around <strong>DevOps and Deployment flows</strong>, 
+          <strong>roles and responsibilities</strong>, and <strong>common nomenclature</strong> across teams.
+        </p>
+    
+        <ul style="list-style:none; padding:0;">
+          <li>⚙️ <strong>Understand DevOps & Deployment Flow</strong> – End-to-end clarity of how code moves from dev to production.</li>
+          <li>👥 <strong>Roles & Responsibilities</strong> – Define what’s expected from DevOps Engineers, TLs, and Developers.</li>
+          <li>🔤 <strong>Common Nomenclature</strong> – Establish shared terminology to reduce miscommunication across teams.</li>
+          <li>🏗️ <strong>Context</strong> – Generalized talk, but with CoE-aligned examples for better relatability (especially for BE & FE deployments).</li>
+        </ul>
+    
+        <p style="margin-top:2rem; font-size:1.05rem; color:#555;">
+          💬 While CoE-driven projects provide standardized practices, outside CoE the core principles remain same — 
+          only the scale and process details differ (from small to enterprise setups).
+        </p>
+    
+        <div style="margin-top:2rem;">
+          <h3 style="margin-bottom:0.5rem;">📍 Possible Scenarios</h3>
+          <ul style="list-style:none; padding:0;">
+            <li>1️⃣ Dedicated DevOps resource throughout the project scope.</li>
+            <li>2️⃣ Dedicated DevOps team supporting multiple projects.</li>
+            <li>3️⃣ Team Lead taking over DevOps responsibilities post initial setup.</li>
+            <li>4️⃣ Development team managing the DevOps workflow themselves.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
     <!-- Slide 14: CoE DevOps Overall Tasks -->
     <div class="slide" id="coe-devops-tasks">
-      <h2>CoE DevOps – Overall Tasks</h2>
+      <h2> DevOps – Overall Tasks</h2>
       <div class="content content-columns" style="max-width:800px; margin:0 auto; font-size:1.15rem;">
         <ul style="line-height: 1.9; list-style: none; padding: 0">
           <li>🚀 <strong>Infra Bootup</strong> – Provision base infrastructure across cloud/on-prem with standardized practices.</li>
@@ -1090,6 +1153,7 @@ export class UsersV2Controller {
           <li>🔄 <strong>CI/CD</strong> – Set up automated pipelines for builds, testing, and deployments across environments.</li>
           <li>📊 <strong>Monitoring, Logging & Alerts</strong> – Enable observability stack for proactive issue detection and insights.</li>
           <li>📝 <strong>Documentation</strong> – Capture setup steps, workflows, and guidelines for reproducibility and scale.</li>
+          <li>🧰 <strong>Dev Team Support</strong> – Assist development teams with environment setup, build issues, and deployment troubleshooting.</li>
         </ul>
       </div>
     </div>
@@ -1309,6 +1373,51 @@ export class UsersV2Controller {
       <div class="legend">Net effect: Frontend is deployed directly on servers while backend uses servers for staging and K3s for production.</div>
     </div>
 
+    <div class="slide" id="branching-and-environments">
+      <h2>Branching Strategy & Environments Flow</h2>
+    
+      <div class="content" style="max-width:900px; margin:0 auto; font-size:1.1rem; line-height:1.8;">
+        <p>
+          The branching model defines how code progresses through stages, while the environment flow ensures each version 
+          is validated before reaching production.
+        </p>
+    
+        <div style="display:flex; flex-direction:column; align-items:center; gap:40px; margin-top:2rem;">
+          <div style="text-align:center;">
+            <h3>Branching Strategy</h3>
+            <img 
+              src="assets/branching.png" 
+              alt="Branching Strategy Diagram" 
+              style="max-width:70%; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); margin-top:10px;"
+            >
+          </div>
+    
+          <div style="text-align:center;">
+            <h3>Environment Flow</h3>
+            <img 
+              src="assets/staging-prod.png" 
+              alt="Staging to Production Environments Diagram" 
+              style="max-width:65%; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); margin-top:10px;"
+            >
+          </div>
+        </div>
+    
+      </div>
+    </div>
+    
+    <div class="slide" id="folder-structure">
+      <h2>📂 Folder Structure</h2>
+    
+      <div class="content" style="display:flex; justify-content:center; align-items:center; margin-top:2rem;">
+        <img 
+          src="assets/folder-str.png" 
+          alt="Folder Structure Diagram" 
+          style="max-width:70%; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15);"
+        >
+      </div>
+    </div>
+    
+    
     <!-- Slide 21: Staging CI/CD Workflow -->
     <div class="slide" id="staging-cicd-workflow">
       <h2>Staging CI/CD Workflow</h2>
@@ -1457,6 +1566,35 @@ export class UsersV2Controller {
         <div style="text-align:center; flex:1 1 45%; max-width:45%; margin-top:2rem;"><img src="./assets/db-backup-alert.png" alt="DB Backup Alert" style="width:100%" /><p>DB Backup Alert</p></div>
       </div>
     </div>
+
+    <div class="slide" id="coe-role-division">
+      <h2>👥 Division of Roles – DevOps Engineer vs Project Lead</h2>
+      <div class="content" style="max-width:900px; margin:0 auto; font-size:1.15rem; line-height:1.9;">
+        <p>
+          A clear distinction between roles helps ensure accountability, consistency, and smoother collaboration across the CoE DevOps team.
+        </p>
+        <div style="display:flex; gap:40px; justify-content:center; margin-top:1.5rem;">
+          
+          <div style="flex:1; background:#f7f7f7; border-radius:12px; padding:20px;">
+            <h3 style="margin-bottom:1rem;">🧑‍💻 DevOps Engineer</h3>
+            <p>As discussed in the previous slide — focuses on implementation, CI/CD, observability, and documentation.</p>
+          </div>
+    
+          <div style="flex:1; background:#f7f7f7; border-radius:12px; padding:20px;">
+            <h3 style="margin-bottom:1rem;">🧭 Project Lead</h3>
+            <ul style="list-style:none; padding:0;">
+              <li>🧩 Ensures overall flow — understands how tools, environments, and pipelines connect.</li>
+              <li>🗂️ Knows what is being used across stages and why (infra, CI/CD, monitoring, etc.).</li>
+              <li>🔤 Understands team nomenclature to communicate effectively with devops resource.</li>
+              <li>🧱 Identifies and marks breaking processes or inefficiencies for improvement.</li>
+              <li>🔐 Manages access control and environment permissions properly.</li>
+              <li>📊 Knows the basics of monitoring and logging — where metrics are collected, how to analyze them, and when to escalate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    
 
     <!-- Slide 28: Whom to Reach for What -->
     <!-- <div class="slide" id="whom-to-reach">
